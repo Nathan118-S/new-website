@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Sandy — Soft Focus mockups</title>
+<style>
+@font-face{font-family:"Geist";src:url(../assets/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../assets/fonts/geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400}
+:root{
+  --bg:#f6f6f3; --bg2:#eef0f4; --surface:#ffffff; --line:#e4e4df; --text:#0c0c0e; --muted:#6c6c72; --faint:#a3a3a8;
+  --night:#0b0b0d; --night2:#141418; --nline:#ffffff14; --ntext:#f2f2f0; --nmuted:#9a9aa2;
+  --iris:#7b7cff; --sky:#5ec4ff; --mint:#8ee7c8; --peach:#ffb89a;
+  --sans:"Geist", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, monospace; --serif:"Instrument Serif", Georgia, serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d8d8d4;font-family:var(--sans);color:var(--text);padding:48px;display:grid;gap:48px;justify-content:center;-webkit-font-smoothing:antialiased}
+.frame{width:1440px;height:900px;position:relative;overflow:hidden;border-radius:10px;background:var(--bg)}
+.tag{position:absolute;top:10px;left:10px;z-index:50;background:#0c0c0e;color:#fff;font:500 11px var(--mono);padding:5px 9px;border-radius:6px;letter-spacing:.02em}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.ph{color:#b4572e;background:#ffb89a33;border-radius:5px;padding:1px 5px;font-family:var(--mono);font-size:.78em}
+.night .ph{color:#ffc2a6;background:#ffb89a1f}
+.note{position:absolute;z-index:20;background:#0c0c0ee6;color:#fff;font:400 12px/1.45 var(--sans);padding:9px 11px;border-radius:10px;max-width:250px;box-shadow:0 10px 30px #0003;backdrop-filter:blur(8px)}
+.note b{font-weight:600;color:var(--mint)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#0c0c0e22 1px,transparent 1.2px);background-size:22px 22px}
+/* nav */
+.nav{position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#ffffffb3;border:1px solid #0c0c0e10;backdrop-filter:blur(14px);box-shadow:0 6px 24px #0c0c0e0d}
+.nav a{font:500 13.5px var(--sans);color:var(--muted);padding:8px 14px;border-radius:99px}
+.nav a.on{background:var(--text);color:#fff}
+.brand{position:absolute;left:40px;top:30px;z-index:10;display:flex;align-items:center;gap:10px;font:600 15px var(--sans);letter-spacing:-.01em}
+.brand i{width:28px;height:28px;border-radius:9px;background:conic-gradient(from 200deg,var(--iris),var(--sky),var(--mint),var(--peach),var(--iris));display:block}
+.navr{position:absolute;right:40px;top:28px;z-index:10;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--sans);padding:11px 18px;border-radius:999px;letter-spacing:-.005em}
+.btn.dark{background:var(--text);color:#fff;box-shadow:0 8px 20px #0c0c0e26, inset 0 1px 0 #ffffff26}
+.btn.ghost{background:#ffffffb3;border:1px solid var(--line);backdrop-filter:blur(8px)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--sans);padding:6px 12px 6px 8px;border-radius:99px;background:#ffffffc0;border:1px solid var(--line);color:var(--muted)}
+.pill .live{width:8px;height:8px;border-radius:50%;background:#34c38f;box-shadow:0 0 0 4px #34c38f22}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font:500 12.5px var(--mono);color:var(--muted)}
+.sec-label::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--iris),var(--sky))}
+h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
+.lead{font:400 19px/1.55 var(--sans);color:var(--muted);letter-spacing:-.01em}
+
+/* tile */
+.tile{padding:76px 64px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.tile h3{font:500 12px var(--mono);color:var(--muted);margin-bottom:14px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw div{height:104px;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:500 11px/1.45 var(--mono);border:1px solid #0c0c0e10}
+.grad{height:56px;border-radius:16px;margin-top:10px;background:linear-gradient(90deg,var(--iris),var(--sky),var(--mint),var(--peach));display:flex;align-items:center;padding:0 16px;font:500 11px var(--mono);color:#0c0c0e}
+.arc{display:flex;height:34px;border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+.arc div{flex:1}
+.spec{font:500 120px/.95 var(--sans);letter-spacing:-.055em}
+.typerow{display:flex;gap:20px;align-items:baseline;margin-top:14px;font-size:15px}
+.typerow .mono{width:70px}
+.curves{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.curves div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.curves svg{width:100%;height:50px;display:block}
+.curves b{display:block;font:500 13px var(--sans);margin-top:8px}
+.curves small{font:400 11px/1.45 var(--mono);color:var(--muted)}
+
+/* hero */
+.hero .orb.a{width:620px;height:620px;left:700px;top:120px;background:var(--iris);opacity:.42}
+.hero .orb.b{width:520px;height:520px;left:980px;top:330px;background:var(--sky);opacity:.38}
+.hero .orb.c{width:420px;height:420px;left:830px;top:520px;background:var(--mint);opacity:.45}
+.hero .orb.d{width:360px;height:360px;left:1120px;top:60px;background:var(--peach);opacity:.38}
+.hero .dots{-webkit-mask-image:radial-gradient(circle 360px at 980px 430px,#000,transparent 75%);mask-image:radial-gradient(circle 360px at 980px 430px,#000,transparent 75%)}
+.hero .copy{position:absolute;left:72px;top:210px;width:760px;z-index:3}
+.hero h1{font:500 148px/.92 var(--sans);letter-spacing:-.06em;margin:26px 0 30px}
+.hero h1 em.s{font-size:1.04em;letter-spacing:-.03em;background:linear-gradient(100deg,var(--iris),var(--sky) 60%,#3fb79a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.hero .lead{max-width:520px;font-size:21px}
+.hero .lead span{color:var(--text)}
+.hero .ctas{display:flex;gap:10px;margin-top:34px}
+.glass{position:absolute;z-index:4;background:#ffffffa6;border:1px solid #ffffffcc;border-radius:22px;backdrop-filter:blur(18px);box-shadow:0 20px 50px #2b2b6a14, inset 0 1px 0 #fff}
+.hero .g1{left:930px;top:250px;width:300px;padding:18px}
+.hero .g2{left:1080px;top:470px;width:250px;padding:16px}
+.mini{display:flex;align-items:center;gap:12px}
+.mini i{width:40px;height:40px;border-radius:12px;display:block}
+.mini b{font:500 15px var(--sans);display:block;letter-spacing:-.01em}
+.mini small{font:400 12.5px var(--sans);color:var(--muted)}
+.bars{display:flex;gap:5px;align-items:flex-end;height:46px;margin-top:14px}
+.bars span{flex:1;border-radius:4px;background:linear-gradient(var(--sky),var(--iris));opacity:.75}
+.scrollcue{position:absolute;left:72px;bottom:44px;display:flex;align-items:center;gap:12px;z-index:3}
+.mouse{width:22px;height:34px;border-radius:12px;border:1.5px solid var(--faint);position:relative}
+.mouse::after{content:"";position:absolute;left:9px;top:7px;width:2px;height:7px;border-radius:2px;background:var(--text)}
+.cursor{position:absolute;left:980px;top:430px;z-index:6;width:14px;height:14px;border-radius:50%;background:var(--text);transform:translate(-50%,-50%);box-shadow:0 0 0 10px #0c0c0e0f}
+
+/* about */
+.about{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.bento{position:absolute;left:72px;right:72px;top:150px;bottom:64px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1.25fr 1fr;gap:16px}
+.card{background:#ffffffcc;border:1px solid #0c0c0e0d;border-radius:24px;padding:28px;position:relative;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 10px 30px #1b1b3a08}
+.card .mono{display:block;margin-bottom:14px}
+.card h4{font:500 26px/1.1 var(--sans);letter-spacing:-.03em}
+.card p{font:400 15px/1.5 var(--sans);color:var(--muted);margin-top:8px}
+.stmt{grid-column:1/9;font:500 44px/1.12 var(--sans);letter-spacing:-.04em;padding:34px 36px}
+.stmt .dim{color:#0c0c0e2e}
+.counter{font:500 96px/1 var(--sans);letter-spacing:-.06em}
+.counter span{background:linear-gradient(120deg,var(--iris),var(--sky));-webkit-background-clip:text;color:transparent}
+.stack{display:flex;gap:10px;margin-top:18px}
+.stack i{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#f2f2ef;border:1px solid var(--line);font-style:normal}
+.eagle{position:absolute;right:22px;bottom:22px;width:84px;height:84px;border-radius:50%;background:conic-gradient(from 90deg,var(--peach),#ffd9c8,var(--peach));display:grid;place-items:center;box-shadow:0 10px 24px #ffb89a55}
+
+/* projects (night) */
+.night{background:var(--night);color:var(--ntext)}
+.night .mono,.night .lead{color:var(--nmuted)}
+.projects .glow{position:absolute;width:900px;height:500px;left:300px;top:-260px;background:radial-gradient(closest-side,#7b7cff55,transparent);filter:blur(20px)}
+.projects .hd{position:absolute;left:72px;right:72px;top:84px;display:flex;justify-content:space-between;align-items:flex-end}
+.track{position:absolute;left:72px;top:270px;display:flex;gap:20px}
+.pc{width:620px;height:520px;border-radius:28px;background:var(--night2);border:1px solid var(--nline);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.pc .vis{flex:1;position:relative;overflow:hidden;border-bottom:1px solid var(--nline)}
+.pc .meta{padding:22px 26px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.pc h4{font:500 30px var(--sans);letter-spacing:-.035em}
+.pc p{font:400 15px/1.5 var(--sans);color:var(--nmuted);margin-top:6px;max-width:380px}
+.tags{display:flex;gap:6px;margin-top:14px}
+.tags span{font:500 11.5px var(--mono);color:#cfcfd6;background:#ffffff0d;border:1px solid var(--nline);padding:4px 9px;border-radius:99px}
+.arrow{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px}
+.browser{position:absolute;left:46px;right:46px;top:44px;bottom:-30px;border-radius:14px;background:#1c1c22;border:1px solid #ffffff1a;box-shadow:0 30px 60px #0008;overflow:hidden}
+.browser .bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid #ffffff12}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#ffffff26}
+.browser .url{margin-left:12px;font:500 11px var(--mono);color:#9a9aa2;background:#ffffff0c;padding:4px 12px;border-radius:7px}
+.phone{position:absolute;width:150px;height:300px;border-radius:30px;background:#1c1c22;border:1px solid #ffffff22;box-shadow:0 30px 60px #0009;overflow:hidden;padding:12px}
+.phone .notch{width:46px;height:12px;border-radius:9px;background:#000;margin:0 auto 14px}
+.sk{height:9px;border-radius:5px;background:#ffffff1c;margin-bottom:8px}
+.progress{position:absolute;left:72px;right:72px;bottom:44px;display:flex;align-items:center;gap:16px}
+.progress .rail{flex:1;height:2px;border-radius:2px;background:#ffffff14;position:relative}
+.progress .rail i{position:absolute;left:0;top:0;bottom:0;width:18%;border-radius:2px;background:linear-gradient(90deg,var(--iris),var(--sky))}
+
+/* skills */
+.skills{background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 100%)}
+.skills .hd{position:absolute;left:0;right:0;top:96px;text-align:center}
+.skills .hd .lead{max-width:560px;margin:16px auto 0}
+.rowm{position:absolute;left:0;right:0;display:flex;gap:12px;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.chip{display:inline-flex;align-items:center;gap:10px;font:500 16px var(--sans);letter-spacing:-.01em;padding:12px 18px 12px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px #1b1b3a08}
+.chip i{width:28px;height:28px;border-radius:9px;display:block}
+.chip.hot{box-shadow:0 0 0 1px #7b7cff55,0 10px 30px #7b7cff33;transform:translateY(-3px)}
+.groups{position:absolute;left:72px;right:72px;bottom:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.groups .card{padding:22px 22px 24px}
+
+/* journey */
+.journey{background:linear-gradient(180deg,var(--bg),#f3f1ee)}
+.journey .left{position:absolute;left:72px;top:150px;width:430px}
+.tl{position:absolute;left:600px;right:72px;top:90px;bottom:0}
+.tl .line{position:absolute;left:7px;top:10px;bottom:0;width:1.5px;background:var(--line)}
+.tl .line i{position:absolute;left:0;right:0;top:0;height:56%;background:linear-gradient(var(--iris),var(--sky),var(--mint))}
+.ev{position:relative;padding-left:44px;margin-bottom:22px}
+.ev::before{content:"";position:absolute;left:0;top:22px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1.5px solid var(--faint)}
+.ev.on::before{border:none;background:linear-gradient(135deg,var(--iris),var(--sky));box-shadow:0 0 0 5px #7b7cff1f}
+.ev .card{padding:18px 22px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline}
+.ev h4{font-size:21px}
+.ev p{margin-top:4px;font-size:14.5px}
+.ev.off{opacity:.42}
+
+/* contact */
+.contact .orb.a{width:700px;height:420px;left:370px;top:330px;background:var(--iris);opacity:.33}
+.contact .orb.b{width:520px;height:360px;left:620px;top:420px;background:var(--sky);opacity:.33}
+.contact .orb.c{width:420px;height:300px;left:460px;top:520px;background:var(--peach);opacity:.38}
+.contact .inner{position:absolute;left:0;right:0;top:170px;text-align:center;z-index:3}
+.contact h2{font:500 118px/.98 var(--sans);letter-spacing:-.06em;margin-top:22px}
+.contact h2 em.s{font-size:1.06em}
+.contact .ctas{display:flex;gap:10px;justify-content:center;margin-top:40px}
+.copypill{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:99px;background:#ffffffb8;border:1px solid #ffffffd0;backdrop-filter:blur(12px);font:500 15px var(--sans);box-shadow:0 10px 30px #2b2b6a14}
+.copypill span.k{font:500 12px var(--mono);background:var(--text);color:#fff;padding:8px 12px;border-radius:99px}
+.foot{position:absolute;left:72px;right:72px;bottom:32px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px;z-index:3}
+.foot nav{display:flex;gap:22px;font:500 14px var(--sans);color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- 00 TILE -->
+<section class="frame tile" id="m0">
+  <div class="tag">00 · Style tile: “Soft Focus”</div>
+  <div>
+    <h3>Palette</h3>
+    <div class="sw">
+      <div style="background:var(--bg)">Porcelain<br>#F6F6F3</div>
+      <div style="background:#fff">Surface<br>#FFFFFF</div>
+      <div style="background:var(--text);color:#fff">Ink<br>#0C0C0E</div>
+      <div style="background:var(--muted);color:#fff">Muted<br>#6C6C72</div>
+    </div>
+    <div class="grad">Accent gradient: Iris #7B7CFF → Sky #5EC4FF → Mint #8EE7C8 → Peach #FFB89A (used sparingly)</div>
+    <h3 style="margin-top:34px">Scroll arc: soft tonal shifts and one dark chapter</h3>
+    <div class="arc"><div style="background:var(--bg)"></div><div style="background:var(--bg2)"></div><div style="background:var(--night)"></div><div style="background:var(--bg)"></div><div style="background:#f3f1ee"></div><div style="background:linear-gradient(90deg,#f3f1ee,#e9e7ff)"></div></div>
+    <div class="mono" style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px"><span>Hero</span><span>About</span><span>Work</span><span>Skills</span><span>Journey</span><span>Contact</span></div>
+    <h3 style="margin-top:34px">Motion: calm, precise, never showy</h3>
+    <div class="curves">
+      <div><svg viewBox="0 0 100 50"><path d="M2 48 C 30 48, 30 2, 98 2" fill="none" stroke="#7b7cff" stroke-width="2"/></svg><b>Ease</b><small>cubic(.22,1,.36,1)<br>0.9s · entrances</small></div>
+      <div><svg viewBox="0 0 100 50"><path d="M2 48 C 50 48, 50 2, 98 2" fill="none" stroke="#5ec4ff" stroke-width="2"/></svg><b>Blend</b><small>power2.inOut<br>colour & crossfades</small></div>
+      <div><svg viewBox="0 0 100 50"><path d="M2 48 L 98 2" fill="none" stroke="#3fb79a" stroke-width="2"/></svg><b>Scrub</b><small>linear + Lenis<br>pins & parallax</small></div>
+      <div><svg viewBox="0 0 100 50"><path d="M2 48 C 30 -6, 55 8, 98 2" fill="none" stroke="#ff9e7a" stroke-width="2"/></svg><b>Settle</b><small>back.out(1.2)<br>hover, magnetic</small></div>
+    </div>
+  </div>
+  <div>
+    <h3>Type</h3>
+    <div class="spec">Nathan<br><em class="s">Sandy</em></div>
+    <div class="typerow"><span class="mono">Sans</span><span>Geist 400 / 500: headlines are medium, never bold</span></div>
+    <div class="typerow"><span class="mono">Accent</span><span><em class="s" style="font-size:22px">Instrument Serif Italic</em>, one word at a time</span></div>
+    <div class="typerow"><span class="mono">Mono</span><span class="mono" style="width:auto;color:var(--text)">Geist Mono · labels, tags, data</span></div>
+    <h3 style="margin-top:36px">Principles</h3>
+    <p class="lead" style="font-size:16px;line-height:1.8">
+      Whitespace first: one idea per screen.<br>
+      Glass, hairline borders and soft shadows. No heavy outlines.<br>
+      Elements fade up 24px with a slight blur, staggered 60ms.<br>
+      A soft gradient light follows the cursor; the dot grid brightens near it.<br>
+      Reduced motion keeps crossfades only.
+    </p>
+  </div>
+</section>
+
+<!-- 01 HERO -->
+<section class="frame hero" id="m1">
+  <div class="tag">01 · Hero</div>
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div>
+  <div class="dots"></div>
+  <div class="brand"><i></i>Nathan Sandy</div>
+  <nav class="nav"><a class="on">Home</a><a>About</a><a>Work</a><a>Skills</a><a>Journey</a><a>Contact</a></nav>
+  <div class="navr"><span class="btn ghost" style="padding:9px 16px">Say hello</span></div>
+  <div class="copy">
+    <span class="pill"><span class="live"></span>Currently building Explorer Camp</span>
+    <h1>Nathan<br><em class="s">Sandy</em></h1>
+    <p class="lead"><span>College student and Eagle Scout.</span> I build websites, iOS apps, and the self-hosted servers they run on.</p>
+    <div class="ctas"><span class="btn dark">View my work →</span><span class="btn ghost">Get in touch</span></div>
+  </div>
+  <div class="glass g1"><div class="mini"><i style="background:linear-gradient(135deg,var(--iris),var(--sky))"></i><div><b>Nathan Net</b><small>nathan-net.com</small></div></div>
+    <div class="bars"><span style="height:40%"></span><span style="height:65%"></span><span style="height:52%"></span><span style="height:80%"></span><span style="height:60%"></span><span style="height:92%"></span><span style="height:74%"></span></div></div>
+  <div class="glass g2"><div class="mini"><i style="background:linear-gradient(135deg,var(--mint),var(--sky))"></i><div><b>Sandy Server</b><small>Raspberry Pi kiosk</small></div></div></div>
+  <div class="cursor"></div>
+  <div class="scrollcue mono"><span class="mouse"></span>Scroll</div>
+  <div class="note" style="left:72px;top:110px;max-width:300px"><b>Load.</b> The name fades up word by word from a soft blur. “Sandy” arrives last and its gradient slowly drifts.</div>
+  <div class="note" style="left:1040px;top:620px"><b>Living light.</b> Soft gradient orbs drift and lean toward the cursor, and the dot grid lights up around it. Glass cards float with gentle parallax.</div>
+</section>
+
+<!-- 02 ABOUT -->
+<section class="frame about" id="m2">
+  <div class="tag">02 · About (bento)</div>
+  <div style="position:absolute;left:72px;top:84px"><span class="sec-label">About</span></div>
+  <div class="bento">
+    <div class="card stmt">I’m Nathan, a college student and Eagle Scout who builds websites, iOS apps, <span class="dim">and the servers that run them, end to end.</span></div>
+    <div class="card" style="grid-column:9/13;display:flex;flex-direction:column;justify-content:space-between"><span class="mono">Projects shipped & in progress</span><div class="counter"><span>06</span></div><p>Web, iOS, games and hardware.</p></div>
+    <div class="card" style="grid-column:1/5"><span class="mono">Now</span><h4>College student</h4><p><span class="ph">[PLACEHOLDER: school / major]</span></p></div>
+    <div class="card" style="grid-column:5/9"><span class="mono">Scouting</span><h4>Eagle Scout</h4><p>Scouting’s highest rank.<br><span class="ph">[PLACEHOLDER: Eagle project]</span></p><div class="eagle"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0c0c0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></div></div>
+    <div class="card" style="grid-column:9/13"><span class="mono">Craft</span><h4>Full stack, literally</h4><div class="stack"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c0c0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c0c0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c0c0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></i><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c0c0e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.3-1-3-2H9c-.7 1-1.5 2-3 2a4 4 0 0 1 0-8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/></svg></i></div></div>
+  </div>
+  <div class="note" style="left:110px;top:400px;max-width:340px"><b>Scroll fill.</b> The section pins while the statement fills in word by word. The bento cards then rise in on a staggered fade, and the 06 counter counts up.</div>
+</section>
+
+<!-- 03 PROJECTS -->
+<section class="frame night projects" id="m3">
+  <div class="tag">03 · Work (horizontal scroll, dark chapter)</div>
+  <div class="glow"></div>
+  <div class="hd"><div><span class="sec-label">Selected work</span><h2 class="t" style="margin-top:16px">Things I’ve <em class="s">built</em></h2></div><p class="lead" style="max-width:360px;font-size:16px">Six projects across the web, iOS and hardware. Keep scrolling to move through them.</p></div>
+  <div class="track">
+    <article class="pc">
+      <div class="vis" style="background:radial-gradient(circle at 30% 0%,#7b7cff40,transparent 60%),#121217">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">nathan-net.com</span></div>
+          <div style="padding:26px 28px"><div style="font:500 30px var(--sans);letter-spacing:-.04em">Nathan Net</div><div class="sk" style="width:60%;margin-top:14px"></div><div class="sk" style="width:42%"></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px"><div style="height:80px;border-radius:10px;background:linear-gradient(135deg,#7b7cff55,#5ec4ff33)"></div><div style="height:80px;border-radius:10px;background:#ffffff0d"></div><div style="height:80px;border-radius:10px;background:#ffffff0d"></div></div></div></div>
+      </div>
+      <div class="meta"><div><span class="mono">01 · Website · App · Minecraft</span><h4 style="margin-top:6px">Nathan Net</h4><p>My website, app, and Minecraft server community.</p><div class="tags"><span>Web</span><span>iOS</span><span>Self-hosted</span></div></div><span class="arrow">↗</span></div>
+    </article>
+    <article class="pc">
+      <div class="vis" style="background:radial-gradient(circle at 70% 10%,#5ec4ff3a,transparent 60%),#121217">
+        <div class="phone" style="left:120px;top:44px;transform:rotate(-6deg)"><div class="notch"></div><div style="font:500 15px var(--sans)">Help Harbor</div><div class="sk" style="width:70%;margin-top:12px"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:55%"></div><div style="height:60px;border-radius:12px;background:linear-gradient(135deg,#5ec4ff55,#8ee7c833);margin-top:12px"></div></div>
+        <div class="browser" style="left:260px;top:70px;right:-40px"><div class="bar"><i></i><i></i><i></i><span class="url">Help Harbor · Knowledge base</span></div><div style="padding:22px"><div class="sk" style="width:50%;height:14px"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:76%"></div></div></div>
+      </div>
+      <div class="meta"><div><span class="mono">02 · Web + iOS</span><h4 style="margin-top:6px">Help Harbor</h4><p>Knowledge base and helpdesk, as a website and an iOS app.</p><div class="tags"><span>Web</span><span>iOS</span><span>Helpdesk</span></div></div><span class="arrow">↗</span></div>
+    </article>
+    <article class="pc" style="width:420px"><div class="vis" style="background:radial-gradient(circle at 50% 20%,#8ee7c833,transparent 60%),#121217"><div class="phone" style="left:135px;top:44px"><div class="notch"></div><div style="font:500 15px var(--sans)">Study Spot</div><div class="sk" style="width:60%;margin-top:12px"></div><div style="height:120px;border-radius:12px;background:linear-gradient(135deg,#8ee7c844,#5ec4ff22);margin-top:12px"></div></div></div>
+      <div class="meta"><div><span class="mono">03 · iOS</span><h4 style="margin-top:6px">Study Spot</h4><p><span class="ph">[PLACEHOLDER: one-line description]</span></p></div></div></article>
+  </div>
+  <div class="progress mono"><span>01</span><div class="rail"><i></i></div><span>06</span></div>
+  <div class="note" style="left:760px;top:180px;max-width:300px"><b>Dark chapter.</b> The page fades from porcelain to night as you arrive. The track pins and slides sideways, device mockups move with parallax inside each card, and the cards lift on hover.</div>
+</section>
+
+<!-- 04 SKILLS -->
+<section class="frame skills" id="m4">
+  <div class="tag">04 · Skills</div>
+  <div class="hd"><span class="sec-label">Toolkit</span><h2 class="t" style="margin-top:16px">What I <em class="s">work</em> with</h2><p class="lead">Grouped by what I build. No percentage bars: the projects are the proof.</p></div>
+  <div class="rowm" style="top:350px;left:-80px">
+    <span class="chip"><i style="background:linear-gradient(135deg,var(--iris),var(--sky))"></i>Websites</span><span class="chip"><i style="background:linear-gradient(135deg,#ff8a8a,var(--peach))"></i>iOS apps</span><span class="chip hot"><i style="background:linear-gradient(135deg,var(--mint),var(--sky))"></i>Self-hosted servers</span><span class="chip"><i style="background:linear-gradient(135deg,#c48bff,var(--iris))"></i>Raspberry Pi</span><span class="chip"><i style="background:linear-gradient(135deg,#8be07b,var(--mint))"></i>Minecraft servers</span><span class="chip"><i style="background:linear-gradient(135deg,var(--sky),#9ad8ff)"></i>Helpdesks</span><span class="chip"><i style="background:linear-gradient(135deg,var(--peach),#ffd27a)"></i>Games</span>
+  </div>
+  <div class="rowm" style="top:420px;left:-260px">
+    <span class="chip"><i style="background:#ececea"></i><span class="ph">[PLACEHOLDER: language]</span></span><span class="chip"><i style="background:#ececea"></i><span class="ph">[PLACEHOLDER: framework]</span></span><span class="chip"><i style="background:linear-gradient(135deg,var(--iris),var(--mint))"></i>Knowledge bases</span><span class="chip"><i style="background:linear-gradient(135deg,#ffd27a,var(--peach))"></i>Kiosks</span><span class="chip"><i style="background:#ececea"></i><span class="ph">[PLACEHOLDER: tool]</span></span><span class="chip"><i style="background:linear-gradient(135deg,var(--sky),var(--iris))"></i>Communities</span><span class="chip"><i style="background:linear-gradient(135deg,var(--mint),#8be07b)"></i>Leadership</span>
+  </div>
+  <div class="groups">
+    <div class="card"><span class="mono">01 · Web</span><h4>Websites</h4><p>Nathan Net, Help Harbor.</p></div>
+    <div class="card"><span class="mono">02 · iOS</span><h4>iPhone apps</h4><p>Study Spot, Toilet Quest, Help Harbor, Explorer Camp.</p></div>
+    <div class="card"><span class="mono">03 · Infra</span><h4>Self-hosting</h4><p>Minecraft server, Raspberry Pi kiosk.</p></div>
+    <div class="card"><span class="mono">04 · People</span><h4>Leadership</h4><p>Eagle Scout: planning, follow-through and leading a team.</p></div>
+  </div>
+  <div class="note" style="left:960px;top:500px"><b>Drifting rows.</b> Two rows of chips slide in opposite directions, speed up slightly while you scroll and fade out at the edges. Hovering a chip lifts it with a soft glow.</div>
+</section>
+
+<!-- 05 JOURNEY -->
+<section class="frame journey" id="m5">
+  <div class="tag">05 · Journey</div>
+  <div class="left"><span class="sec-label">Journey</span><h2 class="t" style="margin-top:16px">How I <em class="s">got</em> here</h2><p class="lead" style="margin-top:18px">The heading stays pinned while the timeline scrolls past. A gradient line fills in and each milestone fades in as you reach it.</p><p class="mono" style="margin-top:22px">Years & order: <span class="ph">[PLACEHOLDER]</span></p></div>
+  <div class="tl"><div class="line"><i></i></div>
+    <div class="ev on"><div class="card"><span class="mono">[YEAR]</span><div><h4>Earned Eagle Scout</h4><p>Scouting’s highest rank.</p></div></div></div>
+    <div class="ev on"><div class="card"><span class="mono">[YEAR]</span><div><h4>Launched Nathan Net</h4><p>Website, app and Minecraft server community.</p></div></div></div>
+    <div class="ev on"><div class="card"><span class="mono">[YEAR]</span><div><h4>Built Help Harbor</h4><p>Knowledge base & helpdesk, on the web and iOS.</p></div></div></div>
+    <div class="ev"><div class="card"><span class="mono">[YEAR]</span><div><h4>Sandy Server</h4><p>Self-hosted Raspberry Pi movie & game rental kiosk.</p></div></div></div>
+    <div class="ev off"><div class="card"><span class="mono">[YEAR]</span><div><h4>Started college</h4><p><span class="ph">[PLACEHOLDER: school]</span></p></div></div></div>
+    <div class="ev off"><div class="card"><span class="mono">Now</span><div><h4>Explorer Camp</h4><p>An idle camp game where visiting real places unlocks finds.</p></div></div></div>
+  </div>
+</section>
+
+<!-- 06 CONTACT -->
+<section class="frame contact" id="m6" style="background:linear-gradient(180deg,#f3f1ee,var(--bg))">
+  <div class="tag">06 · Contact</div>
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <div class="inner"><span class="sec-label">Contact</span><h2>Let’s build something<br><em class="s">together.</em></h2>
+    <p class="lead" style="margin-top:22px">Have an idea, a project, or a question? My inbox is open.</p>
+    <div class="ctas"><span class="copypill"><span class="ph" style="font-size:14px">[PLACEHOLDER: email]</span><span class="k">Copy</span></span><span class="btn dark">Say hello →</span></div></div>
+  <div class="foot"><span class="mono">© 2026 Nathan Sandy</span><nav><span>GitHub <span class="ph">[PLACEHOLDER]</span></span><span>nathan-net.com ↗</span><span>Back to top ↑</span></nav></div>
+  <div class="note" style="left:1080px;top:640px"><b>Finale.</b> The gradient light gathers behind the headline as you arrive. Buttons are magnetic, and “Copy” turns into a ✓ with a small spring.</div>
+</section>
+</body>
+</html>
