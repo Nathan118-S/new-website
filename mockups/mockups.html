@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Sandy — Mockups</title>
+<style>
+@font-face{font-family:"Fraunces";src:url(../assets/fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Fraunces";src:url(../assets/fonts/fraunces-latin-full-italic.woff2) format("woff2");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Inter Tight";src:url(../assets/fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
+
+:root{
+  --midnight:#07080f; --dusk:#120d24; --signal:#05171a; --bluehour:#0b1233; --firstlight:#f2ebdf; --sunrise:#ff5a1f;
+  --violet:#8b6cff; --teal:#3ef0c9; --ember:#ff7a3d; --gold:#ffc46b;
+  --paper:#ecebf5; --ink:#140c08;
+  --display:"Fraunces", Georgia, serif; --sans:"Inter Tight", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a1f;font-family:var(--sans);color:var(--paper);padding:48px;display:grid;gap:48px;justify-content:center}
+.frame{width:1440px;height:900px;position:relative;overflow:hidden;border-radius:6px}
+.tag{position:absolute;top:-1px;left:-1px;z-index:50;background:#fff;color:#000;font:600 12px var(--mono);padding:6px 10px;letter-spacing:.08em;text-transform:uppercase;border-bottom-right-radius:6px}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.nav{position:absolute;inset:32px 48px auto;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.nav .logo{font:italic 500 26px var(--display);letter-spacing:-.02em}
+.nav ul{display:flex;gap:32px;list-style:none}
+.nav li{opacity:.7}.nav li:first-child{opacity:1}
+.pill{border:1px solid currentColor;border-radius:99px;padding:8px 14px;display:inline-flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.label{position:absolute;left:48px;display:flex;gap:16px;align-items:center;opacity:.75}
+.label i{display:block;width:48px;height:1px;background:currentColor}
+.ph{color:var(--gold);font-family:var(--mono);font-size:.8em;letter-spacing:.02em}
+
+/* ---------- style tile ---------- */
+.tile{background:var(--midnight);padding:72px 64px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.tile h2{font:400 15px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:20px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sw div{height:150px;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:500 11px/1.5 var(--mono);border:1px solid #ffffff14}
+.sw2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.sw2 div{height:64px;border-radius:12px;padding:10px 12px;font:500 11px/1.4 var(--mono);color:#000;display:flex;align-items:flex-end}
+.arc{height:46px;border-radius:12px;margin-top:28px;background:linear-gradient(90deg,var(--midnight) 0%,var(--dusk) 20%,var(--signal) 40%,var(--bluehour) 60%,var(--firstlight) 80%,var(--sunrise) 100%);position:relative}
+.arc span{position:absolute;top:56px;font:500 11px var(--mono);opacity:.6;transform:translateX(-50%)}
+.spec .big{margin-bottom:46px;font:300 150px/.85 var(--display);letter-spacing:-.045em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+.spec .big em{font-weight:400;font-style:italic;color:var(--ember)}
+.spec p{font-size:19px;line-height:1.55;opacity:.8;max-width:520px;margin-top:22px}
+.spec .row{display:flex;gap:28px;margin-top:22px;align-items:baseline;opacity:.85}
+.curves{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.curves div{border:1px solid #ffffff1c;border-radius:12px;padding:12px}
+.curves svg{width:100%;height:70px;display:block}
+.curves b{display:block;font:600 13px var(--sans);margin-top:8px}
+.curves small{font:400 11px/1.4 var(--mono);opacity:.6}
+
+/* ---------- hero ---------- */
+.hero{background:var(--midnight)}
+.aurora{position:absolute;inset:-20%;filter:blur(60px);opacity:.95}
+.aurora b{position:absolute;border-radius:50%;display:block}
+.hero .name{position:absolute;left:44px;bottom:150px;font:300 300px/.8 var(--display);letter-spacing:-.055em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;z-index:3}
+.hero .name span{display:block}
+.hero .name em{font-style:italic;font-weight:400;padding-left:220px}
+.hero .meta{position:absolute;right:56px;bottom:190px;width:330px;z-index:3}
+.hero .meta p{font-size:21px;line-height:1.45;margin-top:14px}
+.scramble{color:var(--teal)}
+.cue{position:absolute;right:56px;bottom:36px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:3}
+.cue i{width:1px;height:56px;background:linear-gradient(#fff0,#fff);position:relative}
+.cue i::after{content:"";position:absolute;left:-3px;top:34px;width:7px;height:7px;border-radius:50%;background:#fff}
+.cursor{position:absolute;z-index:6;width:46px;height:46px;border:1px solid #fff;border-radius:50%;left:930px;top:330px}
+.cursor::after{content:"";position:absolute;left:19px;top:19px;width:8px;height:8px;border-radius:50%;background:#fff}
+.spot{position:absolute;left:953px;top:353px;width:520px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(circle,#3ef0c955,#3ef0c900 65%);z-index:1;mix-blend-mode:screen}
+.note{position:absolute;z-index:20;background:#fff;color:#111;font:500 12px/1.4 var(--sans);padding:8px 10px;border-radius:8px;max-width:230px;box-shadow:0 6px 20px #0006}
+.note::before{content:"";position:absolute;width:10px;height:10px;background:#fff;transform:rotate(45deg)}
+.note.l::before{left:-4px;top:12px}.note.t::before{top:-4px;left:16px}.note.r::before{right:-4px;top:12px}.note.b::before{bottom:-4px;left:16px}
+.note b{font-weight:700}
+
+/* ---------- about ---------- */
+.about{background:linear-gradient(180deg,var(--midnight) 0%,var(--dusk) 22%)}
+.about .stmt{position:absolute;left:48px;right:160px;top:220px;font:300 76px/1.06 var(--display);letter-spacing:-.03em;font-variation-settings:"opsz" 144,"SOFT" 80}
+.about .stmt span{opacity:.16}.about .stmt .on{opacity:1}.about .stmt em{font-style:italic;color:var(--violet)}
+.about .prog{position:absolute;right:56px;top:220px;bottom:200px;width:2px;background:#ffffff22}
+.about .prog i{position:absolute;inset:0 0 58% 0;background:var(--violet);box-shadow:0 0 14px var(--violet)}
+.cards{position:absolute;left:48px;right:48px;bottom:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid #ffffff1e;border-radius:20px;padding:22px 24px;background:linear-gradient(160deg,#ffffff10,#ffffff03);backdrop-filter:blur(6px)}
+.card .mono{opacity:.55}.card h3{font:400 30px var(--display);margin-top:8px;letter-spacing:-.02em}
+.card.tilt{transform:perspective(900px) rotateX(5deg) rotateY(-8deg);box-shadow:0 30px 60px #0007;background:linear-gradient(120deg,#ffffff24,#ffffff05 55%)}
+
+/* ---------- projects ---------- */
+.projects{background:var(--signal)}
+.projects .ghost{position:absolute;top:70px;left:-20px;font:300 260px/1 var(--display);letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #3ef0c955;font-style:italic}
+.track{position:absolute;top:220px;left:48px;display:flex;gap:40px}
+.pcard{width:980px;height:560px;border-radius:28px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.15fr 1fr;background:#0a2226;border:1px solid #3ef0c922}
+.pcard .art{position:relative;overflow:hidden}
+.pcard .info{padding:44px 44px 40px;display:flex;flex-direction:column}
+.pcard .n{font:500 13px var(--mono);opacity:.5;letter-spacing:.14em}
+.pcard h3{font:300 92px/.9 var(--display);letter-spacing:-.04em;margin:18px 0 18px;font-variation-settings:"opsz" 144,"SOFT" 100}
+.pcard h3 em{font-style:italic}
+.pcard p{font-size:19px;line-height:1.5;opacity:.82}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid #ffffff30;border-radius:99px;padding:7px 12px}
+.btn{margin-top:22px;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#032;padding:14px 22px;border-radius:99px;font:600 15px var(--sans)}
+.vox{position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,#3ef0c955,transparent 60%),#061c20;display:grid;place-items:center}
+.vox .grid{display:grid;grid-template-columns:repeat(8,46px);gap:6px;transform:rotateX(55deg) rotateZ(-40deg) translateY(20px)}
+.vox .grid i{width:46px;height:46px;border-radius:6px;background:#3ef0c9;opacity:.12}
+.pcard.next{width:640px;opacity:.85;background:#0c1d2e}
+.harbor{position:absolute;inset:0;background:radial-gradient(circle at 60% 30%,#ffc46b55,transparent 50%),linear-gradient(#0b1a33,#06101e)}
+.hprog{position:absolute;left:48px;right:48px;bottom:48px;display:flex;align-items:center;gap:22px}
+.hprog .bar{flex:1;height:2px;background:#ffffff22;position:relative}
+.hprog .bar i{position:absolute;inset:0 83% 0 0;background:var(--teal)}
+
+/* ---------- skills ---------- */
+.skills{background:var(--bluehour)}
+.marq{position:absolute;left:0;white-space:nowrap;font:300 150px/1 var(--display);letter-spacing:-.04em}
+.marq.a{top:110px;left:-140px}.marq.b{top:270px;left:-520px;color:transparent;-webkit-text-stroke:1px #e9ecff66;font-style:italic}
+.marq .s{color:var(--violet);font-style:normal;padding:0 28px;-webkit-text-stroke:0}
+.cols{position:absolute;left:48px;right:48px;bottom:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.col{border-top:1px solid #ffffff2a;padding-top:22px}
+.col .k{font:500 12px var(--mono);opacity:.5;letter-spacing:.14em}
+.col h3{font:400 34px/1.05 var(--display);margin:12px 0 14px;letter-spacing:-.02em}
+.col p{font-size:16px;line-height:1.5;opacity:.75}
+
+/* ---------- journey ---------- */
+.journey{background:var(--firstlight);color:var(--ink)}
+.journey .ph,.contact .ph{color:#b3410f}
+.reveal-ring{position:absolute;left:50%;top:50%;width:2400px;height:2400px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2000px var(--bluehour);pointer-events:none}
+.journey h2{position:absolute;left:48px;top:150px;font:300 132px/.9 var(--display);letter-spacing:-.045em;font-variation-settings:"opsz" 144,"SOFT" 100}
+.journey h2 em{font-style:italic;color:var(--sunrise)}
+.tl{position:absolute;left:620px;right:48px;top:110px;bottom:0}
+.tl .line{position:absolute;left:150px;top:0;bottom:0;width:1px;background:#14120e22}
+.tl .line i{position:absolute;inset:0 0 46% 0;background:var(--sunrise)}
+.ev{position:relative;display:grid;grid-template-columns:150px 1fr;margin-bottom:46px}
+.ev .yr{font:500 13px var(--mono);letter-spacing:.1em;padding-top:8px}
+.ev .body{padding-left:44px;position:relative}
+.ev .body::before{content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--firstlight);border:2px solid var(--sunrise)}
+.ev.on .body::before{background:var(--sunrise)}
+.ev h3{font:400 38px/1.05 var(--display);letter-spacing:-.02em}
+.ev p{font-size:17px;line-height:1.5;opacity:.75;margin-top:8px;max-width:480px}
+.ev.dim{opacity:.3}
+
+/* ---------- contact ---------- */
+.contact{background:linear-gradient(180deg,var(--firstlight) 0%,var(--sunrise) 30%);color:var(--ink)}
+.sun{position:absolute;left:50%;bottom:-760px;width:1300px;height:1300px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#ffc46b 0%,#ff7a3d 45%,#ff5a1f00 70%);opacity:.9}
+.contact h2{position:absolute;left:48px;right:48px;top:240px;font:300 190px/.86 var(--display);letter-spacing:-.05em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+.contact h2 em{font-style:italic}
+.magnet{position:absolute;right:140px;top:470px;width:220px;height:220px;border-radius:50%;background:var(--ink);color:var(--sunrise);display:grid;place-items:center;font:500 20px var(--sans);transform:translate(14px,-10px);box-shadow:0 30px 60px #5a1a0055}
+.foot{position:absolute;left:48px;right:48px;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end}
+.foot .email{font:400 38px var(--display);letter-spacing:-.02em;border-bottom:1px solid currentColor}
+.foot ul{display:flex;gap:28px;list-style:none}
+</style>
+</head>
+<body>
+
+<!-- ============ 0. STYLE TILE ============ -->
+<section class="frame tile grain" id="m0">
+  <div class="tag">00 · Style tile: “Night to Sunrise”</div>
+  <div>
+    <h2>Scroll palette: one per section</h2>
+    <div class="sw">
+      <div style="background:var(--midnight)">Midnight<br>#07080F<br>Hero</div>
+      <div style="background:var(--dusk)">Dusk<br>#120D24<br>About</div>
+      <div style="background:var(--signal)">Signal<br>#05171A<br>Projects</div>
+      <div style="background:var(--bluehour)">Blue Hour<br>#0B1233<br>Skills</div>
+      <div style="background:var(--firstlight);color:#140c08">First Light<br>#F2EBDF<br>Journey</div>
+      <div style="background:var(--sunrise);color:#140c08">Sunrise<br>#FF5A1F<br>Contact</div>
+    </div>
+    <div class="sw2">
+      <div style="background:var(--violet)">Aurora #8B6CFF</div>
+      <div style="background:var(--teal)">Signal #3EF0C9</div>
+      <div style="background:var(--ember)">Ember #FF7A3D</div>
+      <div style="background:var(--gold)">Dawn #FFC46B</div>
+    </div>
+    <div class="arc">
+      <span style="left:0%;transform:none">0% scroll</span><span style="left:50%">background colour is a continuous function of scroll</span><span style="right:0;transform:none">100%</span>
+    </div>
+    <h2 style="margin-top:72px">Motion language</h2>
+    <div class="curves">
+      <div><svg viewBox="0 0 100 60"><path d="M2 58 C 18 58, 22 2, 98 2" fill="none" stroke="#3ef0c9" stroke-width="2"/></svg><b>Arrive</b><small>expo.out · 1.2s<br>every entrance</small></div>
+      <div><svg viewBox="0 0 100 60"><path d="M2 58 C 45 58, 55 2, 98 2" fill="none" stroke="#8b6cff" stroke-width="2"/></svg><b>Glide</b><small>power2.inOut · 0.8s<br>section handoffs</small></div>
+      <div><svg viewBox="0 0 100 60"><path d="M2 58 L 98 2" fill="none" stroke="#ff7a3d" stroke-width="2"/></svg><b>Scrub</b><small>linear · tied to scroll<br>pins, parallax, fills</small></div>
+      <div><svg viewBox="0 0 100 60"><path d="M2 58 C 20 -20, 40 20, 55 6 S 80 2, 98 2" fill="none" stroke="#ffc46b" stroke-width="2"/></svg><b>Spring</b><small>elastic.out(1,.4)<br>magnets, hovers</small></div>
+    </div>
+  </div>
+  <div class="spec">
+    <h2>Type</h2>
+    <div class="big">Nathan <em>Sandy</em></div>
+    <div class="row"><span class="mono" style="opacity:.6">Display</span><span>Fraunces Variable: opsz 144, SOFT 100, WONK. Light 300 + Italic 400</span></div>
+    <p>Body is Inter Tight: tight, modern and very readable at 17–21px. It sits quietly under a dramatic, soft serif.</p>
+    <div class="row"><span class="mono" style="opacity:.6">Body</span><span>Inter Tight 400 / 500</span></div>
+    <div class="row"><span class="mono" style="opacity:.6">Labels</span><span class="mono">JetBrains Mono · 01 — Projects</span></div>
+    <h2 style="margin-top:56px">Rules</h2>
+    <p style="font-size:16px;margin-top:0;line-height:1.7">
+      ↑ Everything enters from below with opacity, never just appears.<br>
+      ↓ Everything leaves by drifting up and fading, driven by scroll.<br>
+      ◐ No section paints its own background: one living canvas sits behind the whole page.<br>
+      ⏸ Reduced-motion mode gets crossfades only, with a static aurora.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 1. HERO ============ -->
+<section class="frame hero grain" id="m1">
+  <div class="tag">01 · Hero</div>
+  <div class="aurora">
+    <b style="width:900px;height:700px;left:820px;top:80px;background:#8b6cff;opacity:.55"></b>
+    <b style="width:700px;height:600px;left:1180px;top:520px;background:#3ef0c9;opacity:.35"></b>
+    <b style="width:600px;height:500px;left:300px;top:760px;background:#ff7a3d;opacity:.28"></b>
+  </div>
+  <div class="spot"></div>
+  <nav class="nav"><span class="logo">ns.</span>
+    <ul class="mono"><li>Index</li><li>About</li><li>Work</li><li>Skills</li><li>Journey</li><li>Contact</li></ul>
+    <span class="pill mono"><span class="dot"></span>Motion on</span></nav>
+  <div class="meta">
+    <div class="mono" style="opacity:.6">College student — Eagle Scout</div>
+    <p>I build <span class="scramble">websites</span>, iOS apps &amp; self-hosted servers.</p>
+  </div>
+  <h1 class="name"><span>Nathan</span><em>Sandy</em></h1>
+  <div class="cursor"></div>
+  <div class="cue"><span class="mono" style="opacity:.6">Scroll</span><i></i></div>
+  <div class="note l" style="left:990px;top:330px"><b>Living background.</b> A WebGL aurora that bends toward the cursor and leaves a soft glow behind it.</div>
+  <div class="note b" style="left:120px;top:250px"><b>Load reveal.</b> Each letter rises out of a mask, going from blurred to sharp, about 1.6s. “Sandy” follows in italic.</div>
+  <div class="note r" style="left:1060px;top:560px"><b>Role scramble.</b> “websites → iOS apps → servers” decodes in place.</div>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section class="frame about grain" id="m2">
+  <div class="tag">02 · About (pinned, scroll-scrubbed)</div>
+  <div class="label mono" style="top:130px"><i></i>01 — About</div>
+  <p class="stmt">
+    <span class="on">I’m</span> <span class="on">Nathan,</span> <span class="on">a</span> <span class="on">college</span> <span class="on">student</span> <span class="on">and</span> <em class="on" style="opacity:1">Eagle Scout</em> <span class="on">who</span> <span class="on">builds</span> <span class="on">websites,</span> <span>iOS</span> <span>apps,</span> <span>and</span> <span>the</span> <span>servers</span> <span>that</span> <span>run</span> <span>them.</span>
+  </p>
+  <div class="prog"><i></i></div>
+  <div class="cards">
+    <div class="card"><div class="mono">Now</div><h3>College student</h3><p style="opacity:.7;margin-top:8px">Studying <span class="ph">[PLACEHOLDER: school / major]</span></p></div>
+    <div class="card tilt"><div class="mono">Scouting</div><h3>Eagle Scout</h3><p style="opacity:.7;margin-top:8px"><span class="ph">[PLACEHOLDER: troop / Eagle project]</span></p></div>
+    <div class="card"><div class="mono">Craft</div><h3>Web · iOS · Servers</h3><p style="opacity:.7;margin-top:8px">From the interface down to the hardware it runs on.</p></div>
+  </div>
+  <div class="note t" style="left:120px;top:560px"><b>Text fill.</b> The section pins while words light up as you scroll (dim at 16% → full). The violet rail on the right tracks progress.</div>
+  <div class="note b" style="left:560px;top:620px"><b>Tilt card.</b> 3D tilt with a light glare on hover.</div>
+</section>
+
+<!-- ============ 3. PROJECTS ============ -->
+<section class="frame projects grain" id="m3">
+  <div class="tag">03 · Projects (horizontal scroll)</div>
+  <div class="ghost">Selected work — Selected work</div>
+  <div class="label mono" style="top:150px"><i></i>02 — Work</div>
+  <div class="track">
+    <article class="pcard">
+      <div class="art vox"><div class="grid">
+        <i></i><i></i><i style="opacity:.5"></i><i></i><i></i><i style="opacity:.8"></i><i></i><i></i>
+        <i></i><i style="opacity:.6"></i><i></i><i></i><i style="opacity:.9"></i><i></i><i></i><i style="opacity:.4"></i>
+        <i></i><i></i><i style="opacity:1"></i><i style="opacity:.7"></i><i></i><i></i><i style="opacity:.5"></i><i></i>
+        <i style="opacity:.5"></i><i></i><i></i><i></i><i style="opacity:.6"></i><i></i><i></i><i></i>
+        <i></i><i></i><i style="opacity:.3"></i><i></i><i></i><i style="opacity:.9"></i><i></i><i></i>
+        <i></i><i style="opacity:.8"></i><i></i><i></i><i></i><i></i><i style="opacity:.4"></i><i></i>
+      </div></div>
+      <div class="info">
+        <div class="n">01 / 06 · Website · App · Minecraft</div>
+        <h3>Nathan <em>Net</em></h3>
+        <p>My website, app, and Minecraft server community, all under one roof.</p>
+        <div class="tags"><span>Web</span><span>iOS</span><span>Self-hosted</span><span>Community</span></div>
+        <span class="btn">nathan-net.com ↗</span>
+      </div>
+    </article>
+    <article class="pcard next"><div class="art harbor" style="grid-column:1/-1"></div>
+      <div style="position:absolute;left:40px;bottom:40px"><div class="n" style="font:500 13px var(--mono);opacity:.6">02 / 06</div><h3 style="font:300 80px/.9 var(--display);letter-spacing:-.04em;margin-top:12px">Help <em>Harbor</em></h3></div></article>
+  </div>
+  <div class="hprog"><span class="mono">01</span><div class="bar"><i></i></div><span class="mono">06</span></div>
+  <div class="note t" style="left:150px;top:740px"><b>Horizontal showcase.</b> The section pins and vertical scroll slides six project panels sideways. Each panel's art moves with parallax and the cards tilt on hover.</div>
+  <div class="note l" style="left:1330px;top:300px;max-width:100px"><b>Next:</b> Help Harbor, Study Spot, Toilet Quest, Explorer Camp, Sandy Server</div>
+</section>
+
+<!-- ============ 4. SKILLS ============ -->
+<section class="frame skills grain" id="m4">
+  <div class="tag">04 · Skills</div>
+  <div class="marq a">Websites<span class="s">✦</span>iOS apps<span class="s">✦</span>Self-hosted servers<span class="s">✦</span>Raspberry Pi</div>
+  <div class="marq b">Communities<span class="s">✦</span>Helpdesks<span class="s">✦</span>Games<span class="s">✦</span>Kiosks<span class="s">✦</span>Knowledge bases</div>
+  <div class="label mono" style="top:470px"><i></i>03 — Toolkit</div>
+  <div class="cols">
+    <div class="col"><div class="k">01</div><h3>Web</h3><p>Sites for Nathan Net and Help Harbor.<br><span class="ph">[PLACEHOLDER: languages / frameworks]</span></p></div>
+    <div class="col"><div class="k">02</div><h3>iOS</h3><p>Study Spot, Toilet Quest, Help Harbor, and Explorer Camp in progress.<br><span class="ph">[PLACEHOLDER: Swift / SwiftUI?]</span></p></div>
+    <div class="col"><div class="k">03</div><h3>Self-hosting</h3><p>A Minecraft server community and a Raspberry Pi rental kiosk.<br><span class="ph">[PLACEHOLDER: stack]</span></p></div>
+    <div class="col"><div class="k">04</div><h3>Leadership</h3><p>Eagle Scout: planning, follow-through, and leading people.</p></div>
+  </div>
+  <div class="note t" style="left:860px;top:430px"><b>Velocity marquees.</b> Two rows run in opposite directions, speed up while you scroll, and skew with scroll speed. No percentage bars: projects are the proof.</div>
+</section>
+
+<!-- ============ 5. JOURNEY ============ -->
+<section class="frame journey" id="m5">
+  <div class="tag">05 · Journey (dawn reveal)</div>
+  <div class="label mono" style="top:110px"><i></i>04 — Journey</div>
+  <h2>The trail<br><em>so far.</em></h2>
+  <p style="position:absolute;left:48px;top:440px;max-width:430px;font-size:18px;line-height:1.55;opacity:.7">The night sky gives way to first light: a circle of dawn opens from the centre as you scroll in, pinned and scrubbed.</p>
+  <div class="tl"><div class="line"><i></i></div>
+    <div class="ev on"><div class="yr">[YEAR]</div><div class="body"><h3>Eagle Scout</h3><p>Earned Scouting’s highest rank. <span class="ph">[PLACEHOLDER: Eagle project]</span></p></div></div>
+    <div class="ev on"><div class="yr">[YEAR]</div><div class="body"><h3>Nathan Net goes live</h3><p>Website, app and Minecraft server community.</p></div></div>
+    <div class="ev on"><div class="yr">[YEAR]</div><div class="body"><h3>Help Harbor</h3><p>Knowledge base and helpdesk, on the web and iOS.</p></div></div>
+    <div class="ev dim"><div class="yr">[YEAR]</div><div class="body"><h3>Sandy Server</h3><p>A Raspberry Pi movie &amp; game rental kiosk.</p></div></div>
+    <div class="ev dim"><div class="yr">NOW</div><div class="body"><h3>Explorer Camp</h3><p>In development.</p></div></div>
+  </div>
+  <div class="note r" style="left:330px;top:640px"><b>Timeline.</b> The ember line draws as you scroll, each dot lights when you reach it, and entries rise in. Years and order are placeholders.</div>
+  <div class="reveal-ring" style="width:1560px;height:1560px"></div>
+</section>
+
+<!-- ============ 6. CONTACT ============ -->
+<section class="frame contact grain" id="m6">
+  <div class="tag">06 · Contact (sunrise)</div>
+  <div class="sun"></div>
+  <div class="label mono" style="top:150px"><i></i>05 — Contact</div>
+  <h2>Let’s build<br><em>something.</em></h2>
+  <div class="magnet">Say hello ↗</div>
+  <div class="foot">
+    <span class="email"><span class="ph" style="color:#140c08">[PLACEHOLDER: email]</span></span>
+    <ul class="mono"><li>GitHub <span style="opacity:.6">[PLACEHOLDER]</span></li><li>nathan-net.com ↗</li><li>Back to top ↑</li></ul>
+  </div>
+  <div class="note l" style="left:1130px;top:700px"><b>Magnetic button.</b> It pulls toward the cursor and springs back on release.</div>
+  <div class="note b" style="left:700px;top:140px"><b>Finale.</b> Background moves from first light to sunrise and a glowing sun rises as you scroll. The headline reveals letter by letter.</div>
+</section>
+
+</body>
+</html>
