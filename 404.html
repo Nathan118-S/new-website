@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Off the trail — Nathan Sandy</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .nf { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: var(--gutter); }
+    .nf__code { font: 500 clamp(96px, 22vw, 260px)/0.9 var(--font-display); letter-spacing: -0.07em; }
+    .nf p { margin: 18px auto 34px; max-width: 26em; color: var(--muted); }
+    .nf .fade { opacity: 0; transform: translateY(24px); filter: blur(6px); animation: nf-in 1s cubic-bezier(.22,1,.36,1) forwards; }
+    .nf .fade:nth-child(2) { animation-delay: .12s; } .nf .fade:nth-child(3) { animation-delay: .24s; } .nf .fade:nth-child(4) { animation-delay: .36s; }
+    @keyframes nf-in { to { opacity: 1; transform: none; filter: none; } }
+    .page-fade { position: fixed; inset: 0; z-index: 2000; background: #f6f6f3; opacity: 0; pointer-events: none; transition: opacity .6s cubic-bezier(.65,0,.35,1); }
+    .page-fade.is-on { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .nf .fade { animation: none; opacity: 1; transform: none; filter: none; } }
+  </style>
+</head>
+<body>
+  <div class="bg-fallback" aria-hidden="true"></div>
+  <main class="nf">
+    <div>
+      <p class="eyebrow eyebrow--center fade">404</p>
+      <h1 class="nf__code fade"><span class="grad-text grad-text--drift">Lost?</span></h1>
+      <p class="fade">This page wandered off the trail. Let’s get you back to camp.</p>
+      <div class="fade"><a class="btn btn--dark" href="/" data-leave>Back home <span class="btn__arrow" aria-hidden="true">→</span></a></div>
+    </div>
+  </main>
+  <div class="page-fade" aria-hidden="true"></div>
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    // Fading exit transition back to the home page
+    document.querySelector('[data-leave]').addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      var href = this.href;
+      document.querySelector('.page-fade').classList.add('is-on');
+      setTimeout(function () { location.href = href; }, 600);
+    });
+  </script>
+</body>
+</html>

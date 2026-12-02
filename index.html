@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nathan Sandy — Websites, iOS apps &amp; self-hosted servers</title>
+  <meta name="description" content="Nathan Sandy is a college student and Eagle Scout who builds websites, iOS apps, and self-hosted servers.">
+  <meta name="theme-color" content="#f6f6f3">
+  <meta property="og:title" content="Nathan Sandy">
+  <meta property="og:description" content="College student and Eagle Scout. I build websites, iOS apps, and self-hosted servers.">
+  <meta property="og:type" content="website">
+  <!-- [PLACEHOLDER: og:url and og:image once the site has a home] -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="css/main.css">
+
+  <script>
+    // Swap no-js → js before first paint so hidden "pre-reveal" states only apply when JS runs.
+    document.documentElement.classList.replace('no-js', 'js');
+    document.documentElement.classList.add('is-loading');
+    // Safety net: if the animation code never boots, show everything.
+    window.__bootTimer = setTimeout(function () {
+      document.documentElement.classList.add('no-anim');
+      document.documentElement.classList.remove('is-loading');
+    }, 4000);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Living light: one fixed canvas behind the whole page (sections stay transparent). -->
+  <canvas class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-fallback" aria-hidden="true"></div>
+
+  <!-- Page curtain: preloader + fading page transitions -->
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__inner">
+      <span class="logo-mark logo-mark--lg"></span>
+      <span class="curtain__name">Nathan Sandy</span>
+      <span class="curtain__bar"><i></i></span>
+    </div>
+  </div>
+
+  <!-- Custom cursor (fine pointers only; created hidden, shown by JS) -->
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label"></span></div><div class="cursor__dot"></div></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="Nathan Sandy, back to top" data-magnetic="0.25">
+      <span class="logo-mark"></span><span class="brand__name">Nathan Sandy</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <span class="nav__indicator" aria-hidden="true"></span>
+      <a class="nav__link is-active" href="#top" data-nav="top">Home</a>
+      <a class="nav__link" href="#about" data-nav="about">About</a>
+      <a class="nav__link" href="#work" data-nav="work">Work</a>
+      <a class="nav__link" href="#skills" data-nav="skills">Skills</a>
+      <a class="nav__link" href="#journey" data-nav="journey">Journey</a>
+      <a class="nav__link" href="#contact" data-nav="contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
+        <span class="motion-toggle__icon" aria-hidden="true"></span>
+        <span class="motion-toggle__label">Pause motion</span>
+      </button>
+      <a class="btn btn--ghost btn--sm" href="#contact" data-magnetic>Say hello</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+        <span class="sr-only">Menu</span><i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile">
+      <a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a>
+      <a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="section hero" id="top" data-theme="hero" aria-labelledby="hero-title">
+      <div class="hero__inner container" data-hero-inner>
+        <div class="hero__copy">
+          <p class="pill" data-hero-pill><span class="pill__live" aria-hidden="true"></span>Currently building Explorer Camp</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line hero__line--first" data-hero-first>Nathan</span>
+            <span class="hero__line hero__line--last"><span class="grad-text grad-text--drift" data-hero-last>Sandy</span></span>
+          </h1>
+          <p class="hero__lead" data-hero-lead><strong>College student and Eagle Scout.</strong> I build websites, iOS apps, and the self&#8209;hosted servers they run on.</p>
+          <div class="hero__ctas" data-hero-ctas>
+            <a class="btn btn--dark" href="#work" data-magnetic>View my work <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#contact" data-magnetic>Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero__float" aria-hidden="true">
+          <div class="glass-card glass-card--a" data-depth="0.6" data-hero-card>
+            <div class="mini"><i class="mini__icon mini__icon--iris"></i><div><b>Nathan Net</b><small>nathan-net.com</small></div></div>
+            <div class="mini__blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="glass-card glass-card--b" data-depth="1" data-hero-card>
+            <div class="mini"><i class="mini__icon mini__icon--mint"></i><div><b>Sandy Server</b><small>Raspberry Pi kiosk</small></div></div>
+          </div>
+          <div class="glass-card glass-card--c" data-depth="0.35" data-hero-card>
+            <div class="mini"><i class="mini__icon mini__icon--peach"></i><div><b>Explorer Camp</b><small>In development</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" data-scroll-cue>
+        <span class="scroll-cue__mouse" aria-hidden="true"><i></i></span>
+        <span class="scroll-cue__label">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============================== ABOUT ============================== -->
+    <section class="section about" id="about" data-theme="about" aria-labelledby="about-title">
+      <div class="about__stage" data-about-stage>
+        <div class="container">
+          <p class="eyebrow" id="about-title">About</p>
+          <p class="statement" data-statement>
+            I’m Nathan, a college student and Eagle Scout who builds websites, iOS apps, and the servers that run them, from the first pixel down to the hardware.
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="bento" data-bento>
+          <article class="card card--tilt bento__school" data-tilt data-reveal>
+            <span class="card__label">Now</span>
+            <h3 class="card__title">College student</h3>
+            <p class="card__text">Studying <span class="ph">[PLACEHOLDER: school / major]</span></p>
+          </article>
+
+          <article class="card card--tilt bento__eagle" data-tilt data-reveal>
+            <span class="card__label">Scouting</span>
+            <h3 class="card__title">Eagle Scout</h3>
+            <p class="card__text">Scouting’s highest rank. <span class="ph">[PLACEHOLDER: troop / Eagle project]</span></p>
+            <span class="eagle-badge" data-eagle aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>
+            </span>
+          </article>
+
+          <article class="card card--tilt bento__count" data-tilt data-reveal>
+            <span class="card__label">Projects</span>
+            <p class="counter"><span class="grad-text" data-count="6" data-pad="2">06</span></p>
+            <p class="card__text">Across the web, iOS, games and hardware.</p>
+          </article>
+
+          <article class="card card--tilt bento__craft" data-tilt data-reveal>
+            <span class="card__label">Craft</span>
+            <h3 class="card__title">From the interface to the hardware</h3>
+            <ul class="icon-row" aria-label="Websites, iOS apps, servers, games">
+              <li title="Websites"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></li>
+              <li title="iOS apps"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></li>
+              <li title="Servers"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></li>
+              <li title="Games"><svg viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 0 8c-1.5 0-2.3-1-3-2H9c-.7 1-1.5 2-3 2a4 4 0 0 1 0-8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/></svg></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WORK ============================== -->
+    <section class="section work" id="work" data-theme="work" aria-labelledby="work-title">
+      <div class="work__stage" data-work-stage>
+        <div class="container work__head">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 class="section-title" id="work-title" data-split>Things I’ve <span class="grad-text">built</span></h2>
+          </div>
+          <p class="work__intro" data-reveal>Six projects across the web, iOS and hardware. Keep scrolling to move through them.</p>
+        </div>
+
+        <div class="work__viewport">
+          <ol class="work__track" data-work-track>
+            <!-- 01 Nathan Net -->
+            <li class="project" data-project>
+              <article class="project__card" data-tilt="4">
+                <div class="project__visual project__visual--iris">
+                  <div class="project__parallax" data-parallax-x>
+                    <div class="mock-browser">
+                      <div class="mock-browser__bar"><i></i><i></i><i></i><span>nathan-net.com</span></div>
+                      <div class="mock-browser__body">
+                        <div class="mock-h">Nathan Net</div>
+                        <div class="sk" style="width:58%"></div><div class="sk" style="width:40%"></div>
+                        <div class="mock-tiles"><span class="t-accent"></span><span></span><span></span></div>
+                      </div>
+                    </div>
+                    <div class="mock-phone mock-phone--small mock-phone--right">
+                      <div class="mock-phone__notch"></div>
+                      <div class="mock-h mock-h--sm">Nathan Net</div>
+                      <div class="voxels"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__meta">
+                  <div>
+                    <p class="project__kicker">01 · Website · App · Minecraft server</p>
+                    <h3 class="project__title">Nathan Net</h3>
+                    <p class="project__text">My website, app, and Minecraft server community, all in one place.</p>
+                    <ul class="tags"><li>Web</li><li>iOS</li><li>Self-hosted</li><li>Community</li></ul>
+                  </div>
+                  <a class="round-link" href="https://nathan-net.com" target="_blank" rel="noopener" aria-label="Visit nathan-net.com (opens in a new tab)" data-magnetic data-cursor="Visit">↗</a>
+                </div>
+              </article>
+            </li>
+
+            <!-- 02 Help Harbor -->
+            <li class="project" data-project>
+              <article class="project__card" data-tilt="4">
+                <div class="project__visual project__visual--sky">
+                  <div class="project__parallax" data-parallax-x>
+                    <div class="mock-phone mock-phone--tilt-l">
+                      <div class="mock-phone__notch"></div>
+                      <div class="mock-h mock-h--sm">Help Harbor</div>
+                      <div class="mock-search">Search help…</div>
+                      <div class="sk" style="width:86%"></div><div class="sk" style="width:64%"></div><div class="sk" style="width:76%"></div>
+                      <div class="mock-block mock-block--sky"></div>
+                    </div>
+                    <div class="mock-browser mock-browser--offset">
+                      <div class="mock-browser__bar"><i></i><i></i><i></i><span>Help Harbor · Knowledge base</span></div>
+                      <div class="mock-browser__body">
+                        <div class="sk sk--lg" style="width:46%"></div>
+                        <div class="sk" style="width:82%"></div><div class="sk" style="width:74%"></div><div class="sk" style="width:79%"></div><div class="sk" style="width:60%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__meta">
+                  <div>
+                    <p class="project__kicker">02 · Website + iOS app</p>
+                    <h3 class="project__title">Help Harbor</h3>
+                    <p class="project__text">A knowledge base and helpdesk, as a website and an iOS app.</p>
+                    <ul class="tags"><li>Web</li><li>iOS</li><li>Helpdesk</li></ul>
+                  </div>
+                  <!-- [PLACEHOLDER: Help Harbor link] -->
+                </div>
+              </article>
+            </li>
+
+            <!-- 03 Study Spot -->
+            <li class="project project--narrow" data-project>
+              <article class="project__card" data-tilt="4">
+                <div class="project__visual project__visual--mint">
+                  <div class="project__parallax" data-parallax-x>
+                    <div class="mock-phone mock-phone--center">
+                      <div class="mock-phone__notch"></div>
+                      <div class="mock-h mock-h--sm">Study Spot</div>
+                      <div class="sk" style="width:60%"></div>
+                      <div class="mock-block mock-block--mint mock-block--tall"></div>
+                      <div class="sk" style="width:80%"></div><div class="sk" style="width:50%"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__meta">
+                  <div>
+                    <p class="project__kicker">03 · iOS app</p>
+                    <h3 class="project__title">Study Spot</h3>
+                    <p class="project__text"><span class="ph">[PLACEHOLDER: one-line description]</span></p>
+                    <ul class="tags"><li>iOS</li></ul>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 04 Toilet Quest -->
+            <li class="project project--narrow" data-project>
+              <article class="project__card" data-tilt="4">
+                <div class="project__visual project__visual--peach">
+                  <div class="project__parallax" data-parallax-x>
+                    <div class="mock-phone mock-phone--center">
+                      <div class="mock-phone__notch"></div>
+                      <div class="mock-h mock-h--sm">Toilet Quest</div>
+                      <div class="mock-map"><span class="mock-map__pin"></span><span class="mock-map__pin mock-map__pin--b"></span><span class="mock-map__pin mock-map__pin--c"></span></div>
+                      <div class="sk" style="width:70%"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__meta">
+                  <div>
+                    <p class="project__kicker">04 · iOS app</p>
+                    <h3 class="project__title">Toilet Quest</h3>
+                    <p class="project__text"><span class="ph">[PLACEHOLDER: one-line description]</span></p>
+                    <ul class="tags"><li>iOS</li></ul>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 05 Explorer Camp -->
+            <li class="project" data-project>
+              <article class="project__card" data-tilt="4">
+                <div class="project__visual project__visual--dusk">
+                  <div class="project__parallax" data-parallax-x>
+                    <div class="mock-phone mock-phone--tilt-r">
+                      <div class="mock-phone__notch"></div>
+                      <div class="camp">
+                        <div class="camp__stats"><span>Finds <b data-idle="1">0</b></span><span>Camp lvl <b>1</b></span></div>
+                        <svg class="camp__scene" viewBox="0 0 120 90" aria-hidden="true">
+                          <path d="M0 78 Q30 66 60 74 T120 70 V90 H0Z" fill="#ffffff10"/>
+                          <path d="M36 72 L56 40 L76 72 Z" fill="#ffb89a"/><path d="M56 40 L56 72" stroke="#0b0b0d" stroke-width="1.5"/><path d="M51 72 L56 58 L61 72Z" fill="#0b0b0d"/>
+                          <circle cx="92" cy="20" r="6" fill="#ffd27a"/><path d="M14 72 l6 -14 l6 14z M90 74 l5 -11 l5 11z" fill="#8ee7c8"/>
+                        </svg>
+                        <div class="camp__pin"><span class="camp__ping" aria-hidden="true"></span>Visit a place to unlock a find</div>
+                      </div>
+                    </div>
+                    <div class="mock-cards">
+                      <div class="mock-card"><span class="dot dot--peach"></span>Real-world places</div>
+                      <div class="mock-card"><span class="dot dot--mint"></span>Idle camp</div>
+                      <div class="mock-card"><span class="dot dot--sky"></span>Unlockable finds</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__meta">
+                  <div>
+                    <p class="project__kicker">05 · iPhone game · <span class="status">In development</span></p>
+                    <h3 class="project__title">Explorer Camp</h3>
+                    <p class="project__text">An idle camp game where visiting real-world places unlocks finds.</p>
+                    <ul class="tags"><li>iOS</li><li>Game</li><li>Location</li></ul>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <!-- 06 Sandy Server -->
+            <li class="project" data-project>
+              <article class="project__card" data-tilt="4">
+                <div class="project__visual project__visual--teal">
+                  <div class="project__parallax" data-parallax-x>
+                    <svg class="pi-board" viewBox="0 0 200 130" aria-hidden="true">
+                      <rect x="2" y="2" width="196" height="126" rx="10" fill="#14382f" stroke="#8ee7c855"/>
+                      <rect x="70" y="40" width="44" height="44" rx="4" fill="#0b0b0d" stroke="#8ee7c866"/>
+                      <rect x="150" y="16" width="40" height="30" rx="3" fill="#c9ccd4"/><rect x="150" y="56" width="40" height="30" rx="3" fill="#c9ccd4"/>
+                      <rect x="150" y="96" width="40" height="22" rx="3" fill="#c9ccd4"/>
+                      <rect x="16" y="104" width="22" height="16" rx="2" fill="#c9ccd4"/><rect x="48" y="106" width="14" height="12" rx="2" fill="#c9ccd4"/>
+                      <g fill="#ffd27a">
+                        <circle cx="20" cy="14" r="2.4"/><circle cx="28" cy="14" r="2.4"/><circle cx="36" cy="14" r="2.4"/><circle cx="44" cy="14" r="2.4"/><circle cx="52" cy="14" r="2.4"/><circle cx="60" cy="14" r="2.4"/><circle cx="68" cy="14" r="2.4"/><circle cx="76" cy="14" r="2.4"/><circle cx="84" cy="14" r="2.4"/><circle cx="92" cy="14" r="2.4"/><circle cx="100" cy="14" r="2.4"/><circle cx="108" cy="14" r="2.4"/>
+                        <circle cx="20" cy="22" r="2.4"/><circle cx="28" cy="22" r="2.4"/><circle cx="36" cy="22" r="2.4"/><circle cx="44" cy="22" r="2.4"/><circle cx="52" cy="22" r="2.4"/><circle cx="60" cy="22" r="2.4"/><circle cx="68" cy="22" r="2.4"/><circle cx="76" cy="22" r="2.4"/><circle cx="84" cy="22" r="2.4"/><circle cx="92" cy="22" r="2.4"/><circle cx="100" cy="22" r="2.4"/><circle cx="108" cy="22" r="2.4"/>
+                      </g>
+                      <circle cx="30" cy="60" r="3" fill="#5ec4ff"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+                    </svg>
+                    <div class="kiosk">
+                      <div class="kiosk__bar">Sandy Server</div>
+                      <div class="kiosk__tabs"><span class="on">Movies</span><span>Games</span></div>
+                      <div class="kiosk__grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__meta">
+                  <div>
+                    <p class="project__kicker">06 · Hardware · Self-hosted</p>
+                    <h3 class="project__title">Sandy Server</h3>
+                    <p class="project__text">A self-hosted Raspberry Pi kiosk for renting movies and games.</p>
+                    <ul class="tags"><li>Raspberry Pi</li><li>Self-hosted</li><li>Kiosk</li></ul>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ol>
+        </div>
+
+        <div class="container work__progress" aria-hidden="true">
+          <span data-work-count>01</span>
+          <span class="rail"><i data-work-rail></i></span>
+          <span>06</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS ============================== -->
+    <section class="section skills" id="skills" data-theme="skills" aria-labelledby="skills-title">
+      <div class="container skills__head">
+        <p class="eyebrow">Toolkit</p>
+        <h2 class="section-title" id="skills-title" data-split>What I <span class="grad-text">work</span> with</h2>
+        <p class="section-lead" data-reveal>Grouped by what I build. No percentage bars: the projects are the proof.</p>
+      </div>
+
+      <div class="marquee" data-marquee="-1" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="chip"><i class="chip__dot g-iris"></i>Websites</span>
+          <span class="chip"><i class="chip__dot g-peach"></i>iOS apps</span>
+          <span class="chip"><i class="chip__dot g-mint"></i>Self-hosted servers</span>
+          <span class="chip"><i class="chip__dot g-violet"></i>Raspberry Pi</span>
+          <span class="chip"><i class="chip__dot g-green"></i>Minecraft servers</span>
+          <span class="chip"><i class="chip__dot g-sky"></i>Helpdesks</span>
+          <span class="chip"><i class="chip__dot g-gold"></i>Games</span>
+        </div>
+      </div>
+      <div class="marquee" data-marquee="1" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="chip"><i class="chip__dot g-iris"></i>Knowledge bases</span>
+          <span class="chip"><i class="chip__dot g-none"></i><span class="ph">[PLACEHOLDER: language]</span></span>
+          <span class="chip"><i class="chip__dot g-gold"></i>Kiosks</span>
+          <span class="chip"><i class="chip__dot g-none"></i><span class="ph">[PLACEHOLDER: framework]</span></span>
+          <span class="chip"><i class="chip__dot g-sky"></i>Communities</span>
+          <span class="chip"><i class="chip__dot g-none"></i><span class="ph">[PLACEHOLDER: tool]</span></span>
+          <span class="chip"><i class="chip__dot g-green"></i>Leadership</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="skill-groups">
+          <li class="card card--tilt" data-tilt data-reveal>
+            <span class="card__label">01 · Web</span>
+            <h3 class="card__title">Websites</h3>
+            <p class="card__text">Nathan Net, Help Harbor.</p>
+            <p class="card__tools"><span class="ph">[PLACEHOLDER: languages / frameworks]</span></p>
+          </li>
+          <li class="card card--tilt" data-tilt data-reveal>
+            <span class="card__label">02 · iOS</span>
+            <h3 class="card__title">iPhone apps</h3>
+            <p class="card__text">Study Spot, Toilet Quest, Help Harbor, and Explorer Camp in development.</p>
+            <p class="card__tools"><span class="ph">[PLACEHOLDER: e.g. Swift / SwiftUI]</span></p>
+          </li>
+          <li class="card card--tilt" data-tilt data-reveal>
+            <span class="card__label">03 · Infra</span>
+            <h3 class="card__title">Self-hosting</h3>
+            <p class="card__text">A Minecraft server community and a Raspberry Pi rental kiosk.</p>
+            <p class="card__tools"><span class="ph">[PLACEHOLDER: stack]</span></p>
+          </li>
+          <li class="card card--tilt" data-tilt data-reveal>
+            <span class="card__label">04 · People</span>
+            <h3 class="card__title">Leadership</h3>
+            <p class="card__text">Eagle Scout: planning, follow-through, and leading people.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== JOURNEY ============================== -->
+    <section class="section journey" id="journey" data-theme="journey" aria-labelledby="journey-title">
+      <div class="container journey__grid">
+        <div class="journey__aside">
+          <div class="journey__sticky">
+            <p class="eyebrow">Journey</p>
+            <h2 class="section-title" id="journey-title" data-split>How I <span class="grad-text">got</span> here</h2>
+            <p class="section-lead" data-reveal>A few milestones along the trail so far.</p>
+            <p class="journey__note" data-reveal>Years &amp; order: <span class="ph">[PLACEHOLDER]</span></p>
+          </div>
+        </div>
+
+        <ol class="timeline" data-timeline>
+          <li class="timeline__line" aria-hidden="true"><i data-timeline-fill></i></li>
+          <li class="milestone" data-milestone>
+            <div class="milestone__card card"><span class="milestone__when">[YEAR]</span><div><h3>Earned Eagle Scout</h3><p>Scouting’s highest rank. <span class="ph">[PLACEHOLDER: Eagle project]</span></p></div></div>
+          </li>
+          <li class="milestone" data-milestone>
+            <div class="milestone__card card"><span class="milestone__when">[YEAR]</span><div><h3>Launched Nathan Net</h3><p>My website, app, and Minecraft server community.</p></div></div>
+          </li>
+          <li class="milestone" data-milestone>
+            <div class="milestone__card card"><span class="milestone__when">[YEAR]</span><div><h3>Built Help Harbor</h3><p>A knowledge base and helpdesk, on the web and iOS.</p></div></div>
+          </li>
+          <li class="milestone" data-milestone>
+            <div class="milestone__card card"><span class="milestone__when">[YEAR]</span><div><h3>Shipped Study Spot &amp; Toilet Quest</h3><p>iOS apps. <span class="ph">[PLACEHOLDER: details]</span></p></div></div>
+          </li>
+          <li class="milestone" data-milestone>
+            <div class="milestone__card card"><span class="milestone__when">[YEAR]</span><div><h3>Built Sandy Server</h3><p>A self-hosted Raspberry Pi movie and game rental kiosk.</p></div></div>
+          </li>
+          <li class="milestone" data-milestone>
+            <div class="milestone__card card"><span class="milestone__when">[YEAR]</span><div><h3>Started college</h3><p><span class="ph">[PLACEHOLDER: school]</span></p></div></div>
+          </li>
+          <li class="milestone milestone--now" data-milestone>
+            <div class="milestone__card card"><span class="milestone__when">Now</span><div><h3>Building Explorer Camp</h3><p>An idle camp game where visiting real-world places unlocks finds.</p></div></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section contact" id="contact" data-theme="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <p class="eyebrow eyebrow--center">Contact</p>
+        <h2 class="contact__title" id="contact-title" data-split-chars>Let’s build something <span class="grad-text">together.</span></h2>
+        <p class="section-lead section-lead--center" data-reveal>Have an idea, a project, or a question? My inbox is open.</p>
+
+        <div class="contact__actions" data-reveal>
+          <div class="copy-pill">
+            <!-- [PLACEHOLDER: email] — replace the text below and the mailto: on the Say hello button -->
+            <span class="copy-pill__email" data-email>[PLACEHOLDER: email]</span>
+            <button class="copy-pill__btn" type="button" data-copy><span data-copy-label>Copy</span></button>
+          </div>
+          <a class="btn btn--dark btn--lg" href="mailto:" data-magnetic data-mailto>Say hello <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="sr-only" aria-live="polite" data-copy-status></p>
+      </div>
+
+      <footer class="footer container">
+        <span class="footer__copy">© <span data-year>2026</span> Nathan Sandy</span>
+        <nav class="footer__links" aria-label="Elsewhere">
+          <!-- [PLACEHOLDER: GitHub URL] -->
+          <a class="link" href="#" data-placeholder-link><span class="link__text" data-text="GitHub">GitHub</span> <span class="ph">[PLACEHOLDER]</span></a>
+          <a class="link" href="https://nathan-net.com" target="_blank" rel="noopener"><span class="link__text" data-text="nathan-net.com ↗">nathan-net.com ↗</span></a>
+          <a class="link" href="#top" data-to-top><span class="link__text" data-text="Back to top ↑">Back to top ↑</span></a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/CustomEase.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="js/light.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

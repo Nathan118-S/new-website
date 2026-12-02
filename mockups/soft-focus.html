@@ -7,19 +7,19 @@
 <style>
 @font-face{font-family:"Geist";src:url(../assets/fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"Geist Mono";src:url(../assets/fonts/geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400}
+@font-face{font-family:"Sora";src:url(../assets/fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
 :root{
   --bg:#f6f6f3; --bg2:#eef0f4; --surface:#ffffff; --line:#e4e4df; --text:#0c0c0e; --muted:#6c6c72; --faint:#a3a3a8;
   --night:#0b0b0d; --night2:#141418; --nline:#ffffff14; --ntext:#f2f2f0; --nmuted:#9a9aa2;
   --iris:#7b7cff; --sky:#5ec4ff; --mint:#8ee7c8; --peach:#ffb89a;
-  --sans:"Geist", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, monospace; --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Geist", system-ui, sans-serif; --mono:"Geist Mono", ui-monospace, monospace; --disp:"Sora", "Geist", sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#d8d8d4;font-family:var(--sans);color:var(--text);padding:48px;display:grid;gap:48px;justify-content:center;-webkit-font-smoothing:antialiased}
 .frame{width:1440px;height:900px;position:relative;overflow:hidden;border-radius:10px;background:var(--bg)}
 .tag{position:absolute;top:10px;left:10px;z-index:50;background:#0c0c0e;color:#fff;font:500 11px var(--mono);padding:5px 9px;border-radius:6px;letter-spacing:.02em}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
-em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+em.s{font-style:normal;background:linear-gradient(100deg,var(--iris),var(--sky) 55%,#3fb79a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 .ph{color:#b4572e;background:#ffb89a33;border-radius:5px;padding:1px 5px;font-family:var(--mono);font-size:.78em}
 .night .ph{color:#ffc2a6;background:#ffb89a1f}
 .note{position:absolute;z-index:20;background:#0c0c0ee6;color:#fff;font:400 12px/1.45 var(--sans);padding:9px 11px;border-radius:10px;max-width:250px;box-shadow:0 10px 30px #0003;backdrop-filter:blur(8px)}
@@ -40,7 +40,7 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 .pill .live{width:8px;height:8px;border-radius:50%;background:#34c38f;box-shadow:0 0 0 4px #34c38f22}
 .sec-label{display:inline-flex;align-items:center;gap:8px;font:500 12.5px var(--mono);color:var(--muted)}
 .sec-label::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--iris),var(--sky))}
-h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
+h2.t{font:500 64px/1.02 var(--disp);letter-spacing:-.045em}
 .lead{font:400 19px/1.55 var(--sans);color:var(--muted);letter-spacing:-.01em}
 
 /* tile */
@@ -51,7 +51,7 @@ h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
 .grad{height:56px;border-radius:16px;margin-top:10px;background:linear-gradient(90deg,var(--iris),var(--sky),var(--mint),var(--peach));display:flex;align-items:center;padding:0 16px;font:500 11px var(--mono);color:#0c0c0e}
 .arc{display:flex;height:34px;border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
 .arc div{flex:1}
-.spec{font:500 120px/.95 var(--sans);letter-spacing:-.055em}
+.spec{font:500 120px/.95 var(--disp);letter-spacing:-.055em}
 .typerow{display:flex;gap:20px;align-items:baseline;margin-top:14px;font-size:15px}
 .typerow .mono{width:70px}
 .curves{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -67,8 +67,8 @@ h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
 .hero .orb.d{width:360px;height:360px;left:1120px;top:60px;background:var(--peach);opacity:.38}
 .hero .dots{-webkit-mask-image:radial-gradient(circle 360px at 980px 430px,#000,transparent 75%);mask-image:radial-gradient(circle 360px at 980px 430px,#000,transparent 75%)}
 .hero .copy{position:absolute;left:72px;top:210px;width:760px;z-index:3}
-.hero h1{font:500 148px/.92 var(--sans);letter-spacing:-.06em;margin:26px 0 30px}
-.hero h1 em.s{font-size:1.04em;letter-spacing:-.03em;background:linear-gradient(100deg,var(--iris),var(--sky) 60%,#3fb79a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.hero h1{font:500 132px/.95 var(--disp);letter-spacing:-.065em;margin:26px 0 30px}
+.hero h1 em.s{background:linear-gradient(100deg,var(--iris),var(--sky) 60%,#3fb79a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .hero .lead{max-width:520px;font-size:21px}
 .hero .lead span{color:var(--text)}
 .hero .ctas{display:flex;gap:10px;margin-top:34px}
@@ -91,11 +91,11 @@ h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
 .bento{position:absolute;left:72px;right:72px;top:150px;bottom:64px;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1.25fr 1fr;gap:16px}
 .card{background:#ffffffcc;border:1px solid #0c0c0e0d;border-radius:24px;padding:28px;position:relative;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 10px 30px #1b1b3a08}
 .card .mono{display:block;margin-bottom:14px}
-.card h4{font:500 26px/1.1 var(--sans);letter-spacing:-.03em}
+.card h4{font:500 26px/1.1 var(--disp);letter-spacing:-.03em}
 .card p{font:400 15px/1.5 var(--sans);color:var(--muted);margin-top:8px}
-.stmt{grid-column:1/9;font:500 44px/1.12 var(--sans);letter-spacing:-.04em;padding:34px 36px}
+.stmt{grid-column:1/9;font:500 44px/1.12 var(--disp);letter-spacing:-.04em;padding:34px 36px}
 .stmt .dim{color:#0c0c0e2e}
-.counter{font:500 96px/1 var(--sans);letter-spacing:-.06em}
+.counter{font:500 96px/1 var(--disp);letter-spacing:-.06em}
 .counter span{background:linear-gradient(120deg,var(--iris),var(--sky));-webkit-background-clip:text;color:transparent}
 .stack{display:flex;gap:10px;margin-top:18px}
 .stack i{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#f2f2ef;border:1px solid var(--line);font-style:normal}
@@ -110,7 +110,7 @@ h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
 .pc{width:620px;height:520px;border-radius:28px;background:var(--night2);border:1px solid var(--nline);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .pc .vis{flex:1;position:relative;overflow:hidden;border-bottom:1px solid var(--nline)}
 .pc .meta{padding:22px 26px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-.pc h4{font:500 30px var(--sans);letter-spacing:-.035em}
+.pc h4{font:500 30px var(--disp);letter-spacing:-.035em}
 .pc p{font:400 15px/1.5 var(--sans);color:var(--nmuted);margin-top:6px;max-width:380px}
 .tags{display:flex;gap:6px;margin-top:14px}
 .tags span{font:500 11.5px var(--mono);color:#cfcfd6;background:#ffffff0d;border:1px solid var(--nline);padding:4px 9px;border-radius:99px}
@@ -156,8 +156,8 @@ h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
 .contact .orb.b{width:520px;height:360px;left:620px;top:420px;background:var(--sky);opacity:.33}
 .contact .orb.c{width:420px;height:300px;left:460px;top:520px;background:var(--peach);opacity:.38}
 .contact .inner{position:absolute;left:0;right:0;top:170px;text-align:center;z-index:3}
-.contact h2{font:500 118px/.98 var(--sans);letter-spacing:-.06em;margin-top:22px}
-.contact h2 em.s{font-size:1.06em}
+.contact h2{font:500 104px/1 var(--disp);letter-spacing:-.06em;margin-top:22px}
+
 .contact .ctas{display:flex;gap:10px;justify-content:center;margin-top:40px}
 .copypill{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:99px;background:#ffffffb8;border:1px solid #ffffffd0;backdrop-filter:blur(12px);font:500 15px var(--sans);box-shadow:0 10px 30px #2b2b6a14}
 .copypill span.k{font:500 12px var(--mono);background:var(--text);color:#fff;padding:8px 12px;border-radius:99px}
@@ -193,8 +193,8 @@ h2.t{font:500 64px/1.02 var(--sans);letter-spacing:-.045em}
   <div>
     <h3>Type</h3>
     <div class="spec">Nathan<br><em class="s">Sandy</em></div>
-    <div class="typerow"><span class="mono">Sans</span><span>Geist 400 / 500: headlines are medium, never bold</span></div>
-    <div class="typerow"><span class="mono">Accent</span><span><em class="s" style="font-size:22px">Instrument Serif Italic</em>, one word at a time</span></div>
+    <div class="typerow"><span class="mono">Display</span><span>Sora 500 for headings (tight tracking) · Geist 400 for body</span></div>
+    <div class="typerow"><span class="mono">Accent</span><span>Gradient text on one key word per heading</span></div>
     <div class="typerow"><span class="mono">Mono</span><span class="mono" style="width:auto;color:var(--text)">Geist Mono · labels, tags, data</span></div>
     <h3 style="margin-top:36px">Principles</h3>
     <p class="lead" style="font-size:16px;line-height:1.8">
