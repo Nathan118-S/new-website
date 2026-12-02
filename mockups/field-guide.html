@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Sandy — Field Guide mockups</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(../assets/fonts/bricolage-grotesque-latin-standard-normal.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"Inter Tight";src:url(../assets/fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
+:root{
+  --paper:#efece3; --paper2:#e6e1d4; --ink:#111110; --cobalt:#2337ff; --signal:#ff4a1c; --moss:#2f5d3a; --khaki:#c9b98f;
+  --disp:"Bricolage", "Inter Tight", sans-serif; --sans:"Inter Tight", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2a2a2a;font-family:var(--sans);color:var(--ink);padding:48px;display:grid;gap:48px;justify-content:center}
+.frame{width:1440px;height:900px;position:relative;overflow:hidden;border-radius:6px;background:var(--paper)}
+.tag{position:absolute;top:-1px;left:-1px;z-index:50;background:#fff;color:#000;font:600 12px var(--mono);padding:6px 10px;letter-spacing:.08em;text-transform:uppercase;border-bottom-right-radius:6px;box-shadow:0 0 0 1px #0002}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.disp{font-family:var(--disp);font-stretch:75%;font-weight:800;letter-spacing:-.008em;line-height:.84;text-transform:uppercase;font-variation-settings:"opsz" 96}
+.grid-lines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,currentColor 1px,transparent 1px);background-size:calc((1440px - 96px)/12) 100%;background-position:48px 0;opacity:.07}
+.rule{position:absolute;left:48px;right:48px;height:1px;background:currentColor;opacity:.9}
+.nav{position:absolute;left:48px;right:48px;top:28px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.nav .logo{font:800 22px var(--disp);font-stretch:75%;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.nav .logo i{width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:700 10px var(--mono);font-style:normal}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav li span{opacity:.45;margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:99px;padding:7px 13px}
+.ph{background:#ffe14a;color:#111;font-family:var(--mono);font-size:.78em;padding:1px 5px;letter-spacing:0;text-transform:none;font-weight:500}
+.note{position:absolute;z-index:20;background:#111;color:#fff;font:500 12px/1.4 var(--sans);padding:8px 10px;border-radius:8px;max-width:240px;box-shadow:0 6px 20px #0004}
+.note b{font-weight:700;color:#ffe14a}
+svg{display:block}
+
+/* style tile */
+.tile{padding:72px 56px 56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.tile h2{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;opacity:.6}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw div{height:118px;border-radius:4px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;font:500 11px/1.45 var(--mono);border:1.5px solid var(--ink)}
+.sw b{font:800 30px var(--disp);font-stretch:75%;letter-spacing:-.02em;text-transform:uppercase}
+.bands{display:flex;height:40px;margin-top:22px;border:1.5px solid var(--ink)}
+.bands div{flex:1}
+.bandlbl{display:flex;justify-content:space-between;margin-top:8px}
+.specimen{font-size:208px}
+.rules{font-size:16px;line-height:1.75;margin-top:18px}
+.rules span{display:inline-block;width:26px;font:700 12px var(--mono)}
+.curves{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.curves div{border:1.5px solid var(--ink);border-radius:4px;padding:10px}
+.curves svg{width:100%;height:56px}
+.curves b{display:block;font:700 13px var(--sans);margin-top:6px}
+.curves small{font:400 11px/1.4 var(--mono);opacity:.65}
+
+/* hero */
+.hero .name{position:absolute;left:40px;right:40px;bottom:96px;font-size:300px;z-index:3}
+.hero .name span{display:block}
+.hero .name .r2{text-align:right}
+.hero .meta{position:absolute;top:150px;left:48px;right:48px;display:grid;grid-template-columns:repeat(12,1fr);gap:0;z-index:3}
+.hero .lede{grid-column:8/13;position:relative;background:var(--paper);box-shadow:0 0 0 14px var(--paper);font:500 30px/1.15 var(--sans);letter-spacing:-.015em}
+.hero .lede u{text-decoration:none;background:linear-gradient(transparent 58%,#ffe14a 58%)}
+.hero .scr{color:var(--cobalt)}
+.coords{grid-column:1/5;display:grid;gap:6px}
+.foot{position:absolute;left:48px;right:48px;bottom:34px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.cue{display:flex;align-items:center;gap:12px}
+.cue i{width:36px;height:36px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-style:normal}
+#topo{position:absolute;inset:0;z-index:1}
+.cross{position:absolute;z-index:6;left:960px;top:420px;width:60px;height:60px;transform:translate(-50%,-50%)}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--cobalt)}
+.cross::before{left:29px;top:0;bottom:0;width:2px}.cross::after{top:29px;left:0;right:0;height:2px}
+.cross span{position:absolute;left:38px;top:-18px;font:600 11px var(--mono);color:var(--cobalt);white-space:nowrap}
+
+/* about */
+.about .big{position:absolute;left:48px;right:48px;top:150px;font:600 74px/1.02 var(--sans);letter-spacing:-.035em}
+.about .big .off{color:#1111102e}
+.about .big mark{background:none;color:inherit;position:relative;white-space:nowrap}
+.about .big mark::before{content:"";position:absolute;left:-4px;right:-4px;top:12%;bottom:4%;background:var(--cobalt);z-index:-1;transform-origin:left}
+.about .big mark{color:#fff;z-index:0}
+.idx{position:absolute;left:48px;right:48px;bottom:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.icard{border:1.5px solid var(--ink);background:var(--paper);padding:20px 22px 22px;border-radius:4px;position:relative;box-shadow:6px 6px 0 var(--ink)}
+.icard .mono{display:flex;justify-content:space-between;opacity:.75}
+.icard h3{font-size:56px;margin:22px 0 10px}
+.icard p{font-size:16px;line-height:1.45}
+.icard.lift{transform:translate(-4px,-8px) rotate(-1.5deg);box-shadow:12px 16px 0 var(--ink)}
+.patch{position:absolute;right:18px;top:40px;width:86px;height:86px}
+
+/* projects */
+.projects{background:var(--cobalt);color:#fff}
+.projects .head{position:absolute;left:40px;top:96px;font-size:190px;white-space:nowrap}
+.projects .head .o{color:transparent;-webkit-text-stroke:2px #fff}
+.strip{position:absolute;left:48px;top:330px;display:flex;gap:24px}
+.pc{width:420px;height:470px;background:var(--paper);color:var(--ink);border-radius:4px;display:flex;flex-direction:column;overflow:hidden;border:1.5px solid var(--ink)}
+.pc .top{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1.5px solid var(--ink)}
+.pc .art{height:230px;position:relative;border-bottom:1.5px solid var(--ink);overflow:hidden}
+.pc .bd{padding:16px 16px 16px;display:flex;flex-direction:column;flex:1}
+.pc h3{font-size:58px}
+.pc p{font-size:15px;line-height:1.45;margin-top:10px}
+.pc .tg{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.pc .tg span{font:600 10px var(--mono);border:1.5px solid var(--ink);padding:4px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+.pc.tilt{transform:rotate(-2deg) translateY(-14px);box-shadow:10px 14px 0 #0b1590}
+.counter{position:absolute;right:48px;top:250px;display:flex;align-items:baseline;gap:10px}
+.counter b{font:800 64px var(--disp);font-stretch:75%}
+.dragcur{position:absolute;z-index:9;left:880px;top:640px;width:92px;height:92px;border-radius:50%;background:#ffe14a;color:#111;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.08em}
+
+/* skills */
+.skills{background:var(--ink);color:var(--paper)}
+.skills .head{position:absolute;left:48px;top:100px;font-size:150px}
+.skills .head em{font-style:normal;color:var(--signal)}
+.skills .sub{position:absolute;right:48px;top:118px;width:420px;font-size:19px;line-height:1.45;opacity:.85}
+.sash{position:absolute;left:-60px;right:-60px;top:400px;height:400px;background:var(--moss);transform:rotate(-4deg);border-top:2px dashed #ffffff40;border-bottom:2px dashed #ffffff40}
+.badges{position:absolute;left:48px;right:48px;top:420px;display:flex;justify-content:space-between;align-items:center}
+.badge{width:196px;text-align:center}
+.badge svg{width:196px;height:196px}
+.badge .mono{margin-top:12px;color:var(--paper)}
+.badge.flip svg{transform:perspective(600px) rotateY(32deg)}
+
+/* journey */
+.journey .head{position:absolute;left:48px;top:96px;font-size:170px}
+.journey .head em{font-style:normal;color:var(--signal)}
+#trail{position:absolute;inset:0}
+.wp{position:absolute;width:300px}
+.wp .mono{display:flex;gap:10px;align-items:center}
+.wp .mono i{width:22px;height:22px;background:var(--ink);color:var(--paper);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px}
+.wp h3{font-size:44px;margin:8px 0 6px}
+.wp p{font-size:15px;line-height:1.45}
+.wp.dim{opacity:.35}
+.you{position:absolute;z-index:4;width:22px;height:22px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 8px #ff4a1c33,0 0 0 18px #ff4a1c18}
+
+/* contact */
+.contact{background:var(--signal);color:var(--ink)}
+.contact .head{position:absolute;left:36px;right:36px;top:120px;font-size:262px}
+.contact .head .r2{display:block;text-align:right}
+.stamp{position:absolute;left:80px;top:420px;width:250px;height:250px}
+.cfoot{position:absolute;left:48px;right:48px;bottom:40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;align-items:end;border-top:1.5px solid var(--ink);padding-top:18px}
+.cfoot .email{font:700 36px var(--disp);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+
+<!-- 00 STYLE TILE -->
+<section class="frame tile" id="m0">
+  <div class="tag">00 · Style tile: “Field Guide”</div>
+  <div>
+    <h2>Palette</h2>
+    <div class="sw">
+      <div style="background:var(--paper)">Field paper<br>#EFECE3<b>Base</b></div>
+      <div style="background:var(--ink);color:var(--paper)">Ink<br>#111110<b>Type</b></div>
+      <div style="background:var(--cobalt);color:#fff">Cobalt<br>#2337FF<b>Action</b></div>
+      <div style="background:var(--signal)">Signal<br>#FF4A1C<b>Finale</b></div>
+      <div style="background:var(--moss);color:var(--paper)">Moss<br>#2F5D3A<b>Badges</b></div>
+      <div style="background:#ffe14a">Highlighter<br>#FFE14A<b>Marks</b></div>
+    </div>
+    <h2 style="margin-top:34px">Scroll arc: the background crossfades section to section</h2>
+    <div class="bands"><div style="background:var(--paper)"></div><div style="background:var(--paper)"></div><div style="background:var(--cobalt)"></div><div style="background:var(--ink)"></div><div style="background:var(--paper2)"></div><div style="background:var(--signal)"></div></div>
+    <div class="bandlbl mono" style="font-size:10px"><span>Hero</span><span>About</span><span>Work</span><span>Skills</span><span>Journey</span><span>Contact</span></div>
+    <h2 style="margin-top:34px">Motion language: snappy, tactile, printed</h2>
+    <div class="curves">
+      <div><svg viewBox="0 0 100 56"><path d="M2 54 C 12 54, 18 2, 98 2" fill="none" stroke="#2337ff" stroke-width="2.5"/></svg><b>Snap</b><small>expo.out · 0.9s<br>entrances</small></div>
+      <div><svg viewBox="0 0 100 56"><path d="M2 54 L 30 54 L 30 28 L 62 28 L 62 2 L 98 2" fill="none" stroke="#111" stroke-width="2.5"/></svg><b>Step</b><small>steps(n) · counters<br>& type tickers</small></div>
+      <div><svg viewBox="0 0 100 56"><path d="M2 54 L 98 2" fill="none" stroke="#ff4a1c" stroke-width="2.5"/></svg><b>Scrub</b><small>linear · scroll-tied<br>trail, strip, fills</small></div>
+      <div><svg viewBox="0 0 100 56"><path d="M2 54 C 20 -24, 40 18, 55 4 S 80 2, 98 2" fill="none" stroke="#2f5d3a" stroke-width="2.5"/></svg><b>Spring</b><small>back.out / elastic<br>stamps, cards, magnets</small></div>
+    </div>
+  </div>
+  <div>
+    <h2>Type</h2>
+    <div class="disp specimen">Nathan<br>Sandy</div>
+    <div class="mono" style="margin-top:16px;display:flex;gap:24px"><span style="opacity:.55">Display</span><span>Bricolage Grotesque · wdth 75 · wght 800 · uppercase</span></div>
+    <p style="font:500 22px/1.3 var(--sans);letter-spacing:-.01em;margin-top:18px">Body text is Inter Tight 500: plain, quick to read, and it lets the giant condensed headlines do the shouting.</p>
+    <div class="mono" style="margin-top:12px;display:flex;gap:24px"><span style="opacity:.55">Labels</span><span>JetBrains Mono · FIG. 02 — WORK · [01/06]</span></div>
+    <h2 style="margin-top:30px">Rules</h2>
+    <div class="rules">
+      <div><span>01</span>Hard 1.5px ink outlines and offset shadows. Things feel printed and stamped.</div>
+      <div><span>02</span>Type is the hero: condensed caps that fill the full width of the page.</div>
+      <div><span>03</span>A living topo map sits behind everything and warps around the cursor.</div>
+      <div><span>04</span>Motion is quick and physical: snaps, springs, stamps. No floaty drifts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 HERO -->
+<section class="frame hero" id="m1">
+  <div class="tag">01 · Hero</div>
+  <svg id="topo" viewBox="0 0 1440 900"></svg>
+  <div class="grid-lines"></div>
+  <nav class="nav"><span class="logo"><i>NS</i>Nathan Sandy</span>
+    <ul class="mono"><li><span>01</span>About</li><li><span>02</span>Work</li><li><span>03</span>Skills</li><li><span>04</span>Journey</li><li><span>05</span>Contact</li></ul>
+    <span class="chip mono">● Motion on</span></nav>
+  <div class="rule" style="top:84px"></div>
+  <div class="meta">
+    <div class="coords mono"><span>FIG. 00 — Field guide</span><span style="opacity:.6">College student</span><span style="opacity:.6">Eagle Scout</span></div>
+    <p class="lede">I build <u>websites</u>, <u>iOS apps</u> and the <u>self‑hosted servers</u> they run on. Currently building: <span class="scr">Explorer Camp_</span></p>
+  </div>
+  <h1 class="name disp"><span>Nathan</span><span class="r2">Sandy</span></h1>
+  <div class="foot mono"><span>Websites / iOS / Servers</span><span class="cue"><i>↓</i>Scroll to explore</span><span>[01 / 06]</span></div>
+  <div class="cross"><span>CURSOR · topo lines warp</span></div>
+  <div class="note" style="left:56px;top:560px"><b>Load reveal.</b> The name slams up line by line from behind a clipped edge, letters start wide and tighten, the outline snaps in, then the topo lines draw themselves.</div>
+  <div class="note" style="left:1100px;top:300px"><b>Living map.</b> The contour lines drift slowly and bulge away from the cursor. The ring nearest the cursor highlights in cobalt.</div>
+</section>
+
+<!-- 02 ABOUT -->
+<section class="frame about" id="m2">
+  <div class="tag">02 · About (pinned, highlighter fill)</div>
+  <div class="grid-lines"></div>
+  <div class="mono" style="position:absolute;left:48px;top:96px;display:flex;gap:24px"><span>FIG. 01</span><span>About</span></div>
+  <div class="rule" style="top:124px"></div>
+  <p class="big">I’m Nathan: a college student and <mark>Eagle Scout</mark> who builds <mark>websites</mark>, <mark>iOS apps</mark>, <span class="off">and the</span> <span class="off">servers that run them.</span></p>
+  <div class="idx">
+    <div class="icard"><div class="mono"><span>Card A</span><span>Now</span></div><h3 class="disp">Student</h3><p>College student. <span class="ph">[PLACEHOLDER: school / major]</span></p></div>
+    <div class="icard lift"><div class="mono"><span>Card B</span><span>Scouting</span></div><h3 class="disp">Eagle Scout</h3><p>Scouting’s highest rank. <span class="ph">[PLACEHOLDER: troop / project]</span></p>
+      <svg class="patch" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2f5d3a" stroke="#111" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="none" stroke="#efece3" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M28 54 L50 36 L72 54 L62 52 L50 62 L38 52 Z" fill="#efece3"/><text x="50" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#efece3">EAGLE</text></svg></div>
+    <div class="icard"><div class="mono"><span>Card C</span><span>Craft</span></div><h3 class="disp">Builder</h3><p>Interfaces, apps, and the hardware underneath them.</p></div>
+  </div>
+  <div class="note" style="left:880px;top:640px"><b>Highlighter fill.</b> The section pins and, as you scroll, a cobalt marker sweeps across each key phrase while the rest of the text darkens from grey to ink.</div>
+  <div class="note" style="left:520px;top:540px"><b>Index cards.</b> They deal in with a slight spin and lift on hover with a heavier shadow. The Eagle patch stamps on.</div>
+</section>
+
+<!-- 03 PROJECTS -->
+<section class="frame projects" id="m3">
+  <div class="tag">03 · Work (horizontal scroll)</div>
+  <div class="grid-lines" style="color:#fff"></div>
+  <div class="mono" style="position:absolute;left:48px;top:60px;display:flex;gap:24px"><span>FIG. 02</span><span>Selected work</span></div>
+  <div class="head disp">Field <span class="o">Work</span> —</div>
+  <div class="counter mono"><b>01</b>/ 06</div>
+  <div class="strip">
+    <article class="pc"><div class="top mono"><span>No. 01</span><span>Web · App · Server</span></div>
+      <div class="art" style="background:#dfe3ff"><svg viewBox="0 0 420 230" width="420" height="230"><g fill="none" stroke="#111" stroke-width="2">
+        <path d="M120 150 l90 -45 l90 45 l-90 45z" fill="#2337ff"/><path d="M120 150 v-50 l90 -45 l90 45 v50" fill="#5d6bff"/><path d="M210 105 v90" /><path d="M120 100 l90 45 l90 -45"/>
+        <path d="M210 55 l90 45" /></g><g font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#111"><text x="16" y="24">NATHAN-NET.COM</text><text x="16" y="214">● 00 PLAYERS ONLINE [PLACEHOLDER]</text></g></svg></div>
+      <div class="bd"><h3 class="disp">Nathan Net</h3><p>My website, app, and Minecraft server community.</p><div class="tg"><span>Web</span><span>iOS</span><span>Minecraft</span><span>Visit ↗</span></div></div></article>
+    <article class="pc tilt"><div class="top mono"><span>No. 02</span><span>Web + iOS</span></div>
+      <div class="art" style="background:#ffe14a"><svg viewBox="0 0 420 230" width="420" height="230"><g fill="none" stroke="#111" stroke-width="2"><path d="M180 200 L196 80 L224 80 L240 200 Z" fill="#efece3"/><path d="M190 120 h40 M186 150 h48" /><rect x="192" y="50" width="36" height="30" fill="#ff4a1c"/><path d="M228 60 L330 30 L330 100 Z" fill="#fff" opacity=".9"/><path d="M60 205 q40 -16 80 0 t80 0 t80 0 t80 0" /></g></svg></div>
+      <div class="bd"><h3 class="disp">Help Harbor</h3><p>Knowledge base and helpdesk: a website and an iOS app.</p><div class="tg"><span>Web</span><span>iOS</span><span>Helpdesk</span></div></div></article>
+    <article class="pc"><div class="top mono"><span>No. 03</span><span>iOS</span></div>
+      <div class="art" style="background:#c9e6cf"><svg viewBox="0 0 420 230" width="420" height="230"><g stroke="#111" stroke-width="2"><rect x="160" y="22" width="100" height="196" rx="18" fill="#efece3"/><rect x="176" y="56" width="68" height="10" fill="#111"/><rect x="176" y="76" width="50" height="8" fill="#2f5d3a"/><circle cx="210" cy="140" r="22" fill="#2337ff"/></g></svg></div>
+      <div class="bd"><h3 class="disp">Study Spot</h3><p>iOS app. <span class="ph">[PLACEHOLDER: one-line description]</span></p><div class="tg"><span>iOS</span></div></div></article>
+    <article class="pc"><div class="top mono"><span>No. 04</span><span>iOS</span></div><div class="art" style="background:#ffd2c4"></div><div class="bd"><h3 class="disp">Toilet Quest</h3></div></article>
+  </div>
+  <div class="dragcur">SCROLL →</div>
+  <div class="note" style="left:1000px;top:830px;max-width:400px"><b>Horizontal strip.</b> The section pins and scrolling down slides the six specimen cards left. The big counter ticks with a stepped ease and each card's art moves with parallax.</div>
+</section>
+
+<!-- 04 SKILLS -->
+<section class="frame skills" id="m4">
+  <div class="tag">04 · Skills as merit badges</div>
+  <div class="grid-lines" style="color:#fff"></div>
+  <div class="mono" style="position:absolute;left:48px;top:60px;display:flex;gap:24px"><span>FIG. 03</span><span>Toolkit</span></div>
+  <h2 class="head disp">Merit <em>badges</em></h2>
+  <p class="sub">No percentage bars. Each badge is earned by a project you can actually go and look at.</p>
+  <div class="sash"></div>
+  <div class="badges" id="badges"></div>
+  <div class="note" style="left:560px;top:820px;max-width:360px"><b>Badge sash.</b> As the sash scrolls in, the badges stamp down one by one with a spring and a slight spin. Hover flips a badge to show the projects that earned it.</div>
+</section>
+
+<!-- 05 JOURNEY -->
+<section class="frame journey" id="m5" style="background:var(--paper2)">
+  <div class="tag">05 · Journey (trail map)</div>
+  <svg id="trail" viewBox="0 0 1440 900"></svg>
+  <div class="mono" style="position:absolute;left:48px;top:60px;display:flex;gap:24px;z-index:3"><span>FIG. 04</span><span>Journey</span></div>
+  <h2 class="head disp" style="z-index:3">The <em>trail</em><br>so far</h2>
+  <div class="wp" style="left:560px;top:130px"><div class="mono"><i>1</i>[YEAR]</div><h3 class="disp">Eagle Scout</h3><p>Earned Scouting’s highest rank. <span class="ph">[PLACEHOLDER]</span></p></div>
+  <div class="wp" style="left:1060px;top:250px"><div class="mono"><i>2</i>[YEAR]</div><h3 class="disp">Nathan Net</h3><p>Website, app and Minecraft community go live.</p></div>
+  <div class="wp" style="left:520px;top:480px"><div class="mono"><i>3</i>[YEAR]</div><h3 class="disp">Help Harbor</h3><p>Helpdesk on the web and iOS.</p></div>
+  <div class="wp dim" style="left:1080px;top:600px"><div class="mono"><i>4</i>[YEAR]</div><h3 class="disp">Sandy Server</h3><p>Raspberry Pi rental kiosk.</p></div>
+  <div class="wp dim" style="left:120px;top:690px"><div class="mono"><i>5</i>Now</div><h3 class="disp">Explorer Camp</h3><p>Idle camp game. In development.</p></div>
+  <div class="you" style="left:820px;top:560px"></div>
+  <div class="note" style="left:56px;top:440px"><b>Trail map.</b> A dashed trail draws itself down the page as you scroll, and the orange “you are here” dot walks along it. Each waypoint pops in once the dot passes it. Years are placeholders.</div>
+</section>
+
+<!-- 06 CONTACT -->
+<section class="frame contact" id="m6">
+  <div class="tag">06 · Contact</div>
+  <div class="grid-lines"></div>
+  <div class="mono" style="position:absolute;left:48px;top:60px;display:flex;gap:24px"><span>FIG. 05</span><span>Contact</span></div>
+  <h2 class="head disp">Let’s build<span class="r2">something</span></h2>
+  <svg class="stamp" viewBox="0 0 200 200"><defs><path id="c" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs><circle cx="100" cy="100" r="98" fill="#111"/><text font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#efece3" letter-spacing="4.6"><textPath href="#c">SAY HELLO • SAY HELLO • SAY HELLO • </textPath></text><text x="100" y="118" text-anchor="middle" font-family="Bricolage" font-weight="800" font-size="52" fill="#ffe14a">↗</text></svg>
+  <div class="cfoot"><span class="email"><span class="ph" style="font-size:22px">[PLACEHOLDER: email]</span></span><span class="mono">GitHub ↗<br><span style="opacity:.6">[PLACEHOLDER]</span></span><span class="mono">Nathan Net ↗<br><span style="opacity:.6">nathan-net.com</span></span><span class="mono" style="text-align:right">Back to top ↑<br><span style="opacity:.6">© 2026 Nathan Sandy</span></span></div>
+  <div class="note" style="left:90px;top:690px"><b>Magnetic stamp.</b> The rotating text button follows the cursor magnetically and presses down like a rubber stamp when clicked.</div>
+</section>
+
+<script>
+// --- topo contours (hero) ---
+(function(){
+  const svg=document.getElementById('topo'); const NS='http://www.w3.org/2000/svg';
+  const centers=[{x:980,y:430,s:1},{x:260,y:250,s:.7},{x:1300,y:860,s:.6}];
+  const cur={x:960,y:420};
+  centers.forEach((c,ci)=>{
+    for(let k=1;k<=(ci?9:16);k++){
+      let d=''; const base=k*34*c.s;
+      for(let i=0;i<=180;i++){
+        const t=i/180*Math.PI*2;
+        let r=base*(1+.18*Math.sin(3*t+k*.35+ci)+.09*Math.sin(5*t-k*.2)+.05*Math.cos(7*t+ci*2));
+        let x=c.x+Math.cos(t)*r*1.35, y=c.y+Math.sin(t)*r;
+        const dx=x-cur.x, dy=y-cur.y, dist=Math.hypot(dx,dy); const push=Math.max(0,1-dist/220)*38;
+        x+=dx/(dist||1)*push; y+=dy/(dist||1)*push;
+        d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      }
+      const p=document.createElementNS(NS,'path'); p.setAttribute('d',d+'Z'); p.setAttribute('fill','none');
+      const hot=ci===0&&(k===5);
+      p.setAttribute('stroke',hot?'#2337ff':'#111'); p.setAttribute('stroke-width',hot?2:(k%4===0?1.3:.7)); p.setAttribute('opacity',hot?1:(k%4===0?.38:.2));
+      svg.appendChild(p);
+    }
+  });
+})();
+// --- trail (journey) ---
+(function(){
+  const svg=document.getElementById('trail'); const NS='http://www.w3.org/2000/svg';
+  const d='M520 -20 C 600 120, 420 160, 545 150 S 1000 160, 1045 270 S 700 420, 505 500 S 900 640, 1065 620 S 700 820, 105 712';
+  const base=document.createElementNS(NS,'path'); base.setAttribute('d',d); base.setAttribute('fill','none'); base.setAttribute('stroke','#111'); base.setAttribute('stroke-opacity','.18'); base.setAttribute('stroke-width','3'); base.setAttribute('stroke-dasharray','2 10'); base.setAttribute('stroke-linecap','round'); svg.appendChild(base);
+  const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none'); p.setAttribute('stroke','#ff4a1c'); p.setAttribute('stroke-width','3.5'); p.setAttribute('stroke-dasharray','14 10'); p.setAttribute('stroke-linecap','round');
+  svg.appendChild(p); const L=p.getTotalLength(); p.style.clipPath='none';
+  // reveal 62% of the path via a mask
+  const m=document.createElementNS(NS,'mask'); m.id='mk'; const mp=document.createElementNS(NS,'path'); mp.setAttribute('d',d); mp.setAttribute('fill','none'); mp.setAttribute('stroke','#fff'); mp.setAttribute('stroke-width','10'); mp.setAttribute('stroke-dasharray',L); mp.setAttribute('stroke-dashoffset',L*.38); m.appendChild(mp); svg.appendChild(m); p.setAttribute('mask','url(#mk)');
+  const pt=p.getPointAtLength(L*.62); const you=document.querySelector('.you'); you.style.left=(pt.x-11)+'px'; you.style.top=(pt.y-11)+'px';
+  // faint contour backdrop
+  for(let k=1;k<9;k++){const c=document.createElementNS(NS,'ellipse');c.setAttribute('cx',300);c.setAttribute('cy',420);c.setAttribute('rx',k*70);c.setAttribute('ry',k*48);c.setAttribute('fill','none');c.setAttribute('stroke','#111');c.setAttribute('opacity',.06);svg.insertBefore(c,svg.firstChild);}
+})();
+// --- merit badges ---
+(function(){
+  const list=[
+    ['Web','#2337ff','M30 40 h40 v26 h-40z M30 46 h40 M36 43 h2 M41 43 h2','Nathan Net · Help Harbor'],
+    ['iOS','#111110','M40 30 h20 a5 5 0 0 1 5 5 v30 a5 5 0 0 1 -5 5 h-20 a5 5 0 0 1 -5 -5 v-30 a5 5 0 0 1 5 -5z M46 64 h8','Study Spot · Toilet Quest'],
+    ['Self-host','#ff4a1c','M32 34 h36 v10 h-36z M32 48 h36 v10 h-36z M32 62 h36 v6 h-36z M37 39 h2 M37 53 h2','Sandy Server'],
+    ['Raspberry Pi','#2f5d3a','M34 36 h32 v28 h-32z M40 30 v6 M46 30 v6 M52 30 v6 M58 30 v6 M42 44 h16 v12 h-16z','Sandy Server'],
+    ['Game dev','#c9b98f','M36 60 l14 -26 l14 26 z M44 60 v-8 h12 v8','Explorer Camp'],
+    ['Leadership','#ffe14a','M50 30 l6 13 l14 2 l-10 10 l2 14 l-12 -7 l-12 7 l2 -14 l-10 -10 l14 -2z','Eagle Scout']
+  ];
+  const wrap=document.getElementById('badges');
+  list.forEach(([name,col,icon,earned],i)=>{
+    const dark=['#111110','#2f5d3a','#2337ff'].includes(col);
+    const fg=dark?'#efece3':'#111';
+    wrap.insertAdjacentHTML('beforeend',`<div class="badge ${i===2?'flip':''}" style="transform:translateY(${[0,-26,10,-18,6,-30][i]}px) rotate(${[-6,4,-3,7,-5,3][i]}deg)">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${col}" stroke="#111" stroke-width="2.5"/><circle cx="50" cy="50" r="41" fill="none" stroke="${fg}" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity=".8"/><path d="${icon}" fill="none" stroke="${fg}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><text x="50" y="84" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="6.5" fill="${fg}" letter-spacing=".6">${name.toUpperCase()}</text></svg>
+    <div class="mono" style="font-size:10px;opacity:.8">${earned}</div></div>`);
+  });
+})();
+</script>
+</body>
+</html>
